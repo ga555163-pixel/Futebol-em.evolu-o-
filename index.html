@@ -1,8 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173c2a">
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#111111" name="theme-color"/>
 <title>Futebol em Evolução</title>
 <style>
 :root{--bg:#f2f6f1;--card:#fff;--ink:#17251b;--muted:#68766c;--green:#24583a;--green2:#39734a;--line:#dce5dc;--soft:#eaf2e9;--gold:#e7c56a}
@@ -45,70 +46,475 @@ footer{color:#8193aa}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @media(max-width:520px){main{padding:12px}.hero{border-radius:21px}.card{padding:16px}.hero:after{right:-8px;opacity:.7}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Novos módulos: perfil, missões e biblioteca */
+#skillProgress .skillrow{display:grid;grid-template-columns:105px 1fr 28px;gap:9px;align-items:center;margin:12px 0;font-size:13px}
+#skillProgress .progress{height:8px}.mission{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #2a3b50}.mission input{width:20px;height:20px;accent-color:#a5f044;flex:none;margin:2px 0}.mission.done{opacity:.65}.mission b{display:block}.mission small{color:var(--muted)}
+.hero{background-image:linear-gradient(115deg,#102a32dd,#145b49dd 52%,#315b25dd),radial-gradient(circle at 85% 25%,#a5f04433,transparent 32%)}
+nav button:focus-visible,.btn:focus-visible{outline:3px solid #a5f044;outline-offset:3px}
+@media(max-width:520px){#skillProgress .skillrow{grid-template-columns:90px 1fr 24px}}
+
+/* Acabamento premium e navegação mobile */
+.welcome-strip{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:22px 24px;margin:10px 0 15px;border:1px solid #456b58;border-radius:20px;background:linear-gradient(115deg,#173d36,#172d39 65%,#263e2b);overflow:hidden;position:relative;box-shadow:0 14px 35px #0003}
+.welcome-strip:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #b6f77a22;border-radius:50%;right:-65px;top:-95px;box-shadow:0 0 0 24px #b6f77a09,0 0 0 48px #b6f77a07}
+.welcome-strip h2{font-size:clamp(21px,4vw,29px);margin:5px 0 1px;color:#f5fff3}.welcome-strip p{margin:0;color:#bfd2c6}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:850;color:#b9f77a}.welcome-ball{font-size:62px;filter:drop-shadow(0 8px 12px #0007);transform:rotate(-15deg);z-index:1}
+.mobile-dock{display:none}
+@media(max-width:650px){body{padding-bottom:82px}main{padding:10px}.mobile-dock{display:flex;position:fixed;z-index:50;left:10px;right:10px;bottom:9px;justify-content:space-around;gap:3px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#101d2beF;border:1px solid #40536a;border-radius:19px;box-shadow:0 10px 35px #0009;backdrop-filter:blur(18px)}.mobile-dock button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;color:#9eafc2;font-size:10px;font-weight:750;padding:4px 1px;border-radius:12px}.mobile-dock button span{font-size:19px;line-height:1.2}.mobile-dock button.dock-active{background:#294438;color:#caff9e}.mobile-dock button:active{transform:scale(.96)}nav{display:none}.welcome-strip{padding:18px;border-radius:18px}.welcome-ball{font-size:49px}.card{margin:10px 0}}
+
+
+/* Abertura cinematográfica */
+body:not(.entered) main{display:none}
+.intro-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 42%,#183d32 0%,#0c1c27 48%,#070d18 100%);
+  color:#f5ffe9;text-align:center;padding:24px;isolation:isolate}
+.intro-screen:before,.intro-screen:after{content:"";position:absolute;z-index:-1;border:1px solid #baff4b35;border-radius:50%;width:min(78vw,620px);aspect-ratio:1;animation:introOrbit 18s linear infinite}
+.intro-screen:after{width:min(105vw,850px);border-color:#00e6a533;animation-direction:reverse;animation-duration:26s}
+.intro-glow{position:absolute;width:260px;height:260px;border-radius:50%;background:#a5f04422;filter:blur(55px);animation:introPulse 3s ease-in-out infinite}
+.intro-content{width:min(100%,520px);position:relative;animation:introRise 1s cubic-bezier(.2,.8,.2,1) both}
+.intro-kicker{font-size:11px;letter-spacing:5px;font-weight:900;color:#baff4b}
+.intro-ball{font-size:clamp(76px,18vw,116px);line-height:1.2;margin:4px 0 13px;display:inline-block;filter:drop-shadow(0 12px 22px #0009);animation:introBall 2.8s ease-in-out infinite}
+.intro-title{font-size:clamp(35px,9vw,62px);font-weight:950;letter-spacing:-2.5px;line-height:.98;margin:0;text-transform:uppercase}
+.intro-title span{color:#baff4b;text-shadow:0 0 28px #a5f04444}
+.intro-subtitle{color:#bfd1c7;margin:17px auto 28px;max-width:330px;font-size:14px}
+.intro-enter{border:0;border-radius:999px;padding:16px 28px;min-width:205px;color:#102018;font-weight:950;font-size:15px;letter-spacing:.4px;
+ background:linear-gradient(105deg,#c8ff4d,#55e6a1);box-shadow:0 0 0 6px #a5f04418,0 12px 35px #75ed8b3b;transition:transform .2s,box-shadow .2s}
+.intro-enter:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 0 9px #a5f04420,0 16px 42px #75ed8b55}
+.intro-enter:active{transform:scale(.98)}
+.intro-foot{margin-top:25px;color:#718b83;font-size:10px;letter-spacing:2px}
+.intro-screen.leaving{animation:introExit .65s ease forwards;pointer-events:none}
+@keyframes introRise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes introBall{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-13px) rotate(12deg)}}
+@keyframes introOrbit{to{transform:rotate(360deg)}}
+@keyframes introPulse{0%,100%{transform:scale(.85);opacity:.55}50%{transform:scale(1.2);opacity:1}}
+@keyframes introExit{to{opacity:0;visibility:hidden;transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.intro-screen:before,.intro-screen:after,.intro-glow,.intro-ball,.intro-content{animation:none!important}}
+
+
+/* PALETA NOVA: roxo elétrico + ciano */
+:root{
+ --bg:#090817;--card:#15132b;--ink:#f7f5ff;--muted:#b5b0d0;
+ --green:#a78bfa;--green2:#22d3ee;--line:#393257;--soft:#211d3d;--gold:#fbbf24;
+}
+body{background:radial-gradient(ellipse at 8% 0%,#39206c 0,transparent 34%),
+ radial-gradient(ellipse at 100% 18%,#063b54 0,transparent 33%),#090817;color:var(--ink)}
+.hero{background:linear-gradient(115deg,#25104c 0%,#5425a5 52%,#07566b 100%);border:1px solid #a78bfa77}
+.hero:before{border-color:#d9c9ff33;box-shadow:0 0 0 35px #a78bfa12,0 0 0 70px #22d3ee0a}
+.hero small{color:#d9c9ff}.hero p{color:#e6e1ff}
+nav button{background:#15132b;color:#e8e4ff;border-color:#393257}
+nav button.active,.primary{background:linear-gradient(105deg,#8b5cf6,#06b6d4);color:#fff;border-color:transparent}
+.card{background:linear-gradient(145deg,#17142e,#11182b);border-color:#393257;box-shadow:0 8px 25px #0005}
+.stat{background:linear-gradient(135deg,#251c49,#142d40)}
+.stat b{color:#c4b5fd}
+select,input,textarea{background:#100f22;color:var(--ink);border-color:#49416d}
+select:focus,input:focus,textarea:focus{outline:2px solid #22d3ee66;border-color:#22d3ee}
+.secondary,.result,.pill{background:#29204b;color:#d9ccff}
+.exercise{background:#171d35;border-left-color:#22d3ee}
+.tip{border-color:#393257;background:#141329}
+.progress{background:#292440}.progress span{background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
+.danger{background:#47212f;color:#ffc5d1}
+footer,.small,.muted,.hint{color:#b5b0d0}
+.intro-screen{background:radial-gradient(ellipse at 50% 42%,#342064 0%,#10152f 48%,#090817 100%)}
+.intro-screen:before{border-color:#c4b5fd44}
+.intro-screen:after{border-color:#22d3ee44}
+.intro-glow{background:#8b5cf633}
+.intro-kicker{color:#67e8f9}
+.intro-title span{color:#67e8f9;text-shadow:0 0 28px #22d3ee66}
+.intro-enter{color:#100d27;background:linear-gradient(105deg,#c4b5fd,#22d3ee);box-shadow:0 0 0 6px #8b5cf622,0 12px 35px #22d3ee44}
+.intro-enter:hover{box-shadow:0 0 0 9px #8b5cf633,0 16px 42px #22d3ee66}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero:after{animation:none!important}}
+
+
+/* Redesign real da abertura + cards editoriais com fotografia */
+.intro-screen{background:#090817;text-align:left;padding:0;display:block;color:#fff}
+.intro-photo{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2000&q=90');background-size:cover;background-position:center 48%;transform:scale(1.04);animation:openingZoom 12s ease-out forwards}
+.intro-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,6,24,.96) 0%,rgba(18,10,43,.82) 48%,rgba(5,24,40,.42) 100%),linear-gradient(0deg,rgba(7,6,20,.78),transparent 35%)}
+.intro-topline,.intro-bottom{position:absolute;left:clamp(22px,6vw,82px);right:clamp(22px,6vw,82px);display:flex;justify-content:space-between;gap:14px;color:#d9d4f7;font-size:10px;font-weight:800;letter-spacing:2px}
+.intro-topline{top:30px}.intro-bottom{bottom:28px;border-top:1px solid #ffffff35;padding-top:14px;color:#c6c0e4}
+.intro-content{position:absolute;left:clamp(22px,10vw,145px);top:50%;transform:translateY(-50%);width:min(650px,82vw);animation:openingReveal 1.1s .15s both}
+.intro-kicker{display:flex;align-items:center;gap:12px;color:#67e8f9;font-size:11px;letter-spacing:3px;font-weight:900}
+.intro-line{width:34px;height:2px;background:#67e8f9}
+.intro-title{font-size:clamp(48px,10vw,104px);line-height:.88;letter-spacing:-5px;font-weight:1000;margin:24px 0 22px}
+.intro-title span{color:#67e8f9;text-shadow:0 0 34px #22d3ee55}
+.intro-subtitle{font-size:clamp(14px,2vw,18px);line-height:1.6;color:#e0dcf3;max-width:450px;margin:0 0 32px}
+.intro-enter{border-radius:5px;min-width:225px;padding:17px 22px;background:linear-gradient(100deg,#a78bfa,#22d3ee);color:#100d27;font-weight:950;letter-spacing:1px;box-shadow:0 10px 35px #22d3ee35}
+.intro-enter span{float:right;font-size:19px;margin-top:-3px}
+.intro-screen:before,.intro-screen:after,.intro-glow,.intro-ball,.intro-foot{display:none}
+@keyframes openingZoom{from{transform:scale(1.13)}to{transform:scale(1.04)}}
+@keyframes openingReveal{from{opacity:0;transform:translateY(calc(-50% + 28px))}to{opacity:1;transform:translateY(-50%)}}
+.home-section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 2px 13px}
+.home-section-head h2{font-size:25px;margin:5px 0 0;letter-spacing:-.7px}
+.home-index{font-size:10px;letter-spacing:1.5px;color:#a8a0ca;font-weight:850}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.feature-card{position:relative;min-height:260px;border-radius:17px;overflow:hidden;cursor:pointer;background:#1b1836;border:1px solid #4b416e;isolation:isolate;transition:transform .25s,border-color .25s}
+.feature-card:first-child{grid-row:span 2;min-height:534px}
+.feature-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.feature-card:hover img{transform:scale(1.06)}
+.feature-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,6,25,.96),rgba(13,12,35,.14) 78%),linear-gradient(120deg,rgba(64,35,120,.3),transparent 65%)}
+.feature-card:hover{transform:translateY(-4px);border-color:#67e8f9}
+.feature-copy{position:absolute;left:20px;right:18px;bottom:19px}
+.feature-copy>span{font-size:9px;letter-spacing:2px;color:#67e8f9;font-weight:900}
+.feature-copy h3{font-size:clamp(19px,3vw,28px);line-height:1.05;margin:9px 0 7px;color:white}
+.feature-copy p{font-size:12px;color:#d4d0e7;margin:0 0 15px;max-width:280px}
+.feature-copy b{font-size:9px;letter-spacing:1.3px;color:#c4b5fd}
+.home-quick-links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 22px}
+.quick-link{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #393257;background:#15132b;color:#e9e5ff;padding:14px;border-radius:12px;font-size:12px;font-weight:800}
+.quick-link span{color:#67e8f9}
+@media(max-width:600px){
+ .intro-topline,.intro-bottom{left:20px;right:20px;font-size:8px;letter-spacing:1.2px}
+ .intro-topline{top:20px}.intro-bottom{bottom:18px}
+ .intro-content{left:24px;width:calc(100% - 48px)}
+ .intro-title{font-size:clamp(48px,13vw,74px);letter-spacing:-3px}
+ .intro-shade{background:linear-gradient(90deg,rgba(8,6,24,.91),rgba(12,9,34,.65)),linear-gradient(0deg,rgba(7,6,20,.8),transparent 60%)}
+ .feature-grid{grid-template-columns:1fr;gap:11px}
+ .feature-card,.feature-card:first-child{grid-row:auto;min-height:235px}
+ .feature-card:first-child{min-height:285px}
+ .home-quick-links{grid-template-columns:1fr}
+ .home-section-head h2{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.intro-photo,.intro-content{animation:none!important}.feature-card img{transition:none}}
+
+
+.achievement{display:flex;gap:12px;align-items:center;padding:11px;border:1px solid #344b60;border-radius:13px;margin:8px 0;background:#142438}
+.achievement .medal{font-size:26px}.achievement.locked{opacity:.45;filter:grayscale(1)}
+.diary-entry{border-left:3px solid #a5f044;padding:10px 12px;margin:9px 0;background:#142438;border-radius:8px}
+@media(max-width:520px){#performanceStats{grid-template-columns:repeat(2,1fr)}}
+
+/* Ajustes finais de identidade visual e leitura */
+:root{--bg:#07120f;--card:#101f19;--ink:#f2fff6;--muted:#b2c5b8;--green:#b5f36b;--green2:#55d68a;--line:#2b4738;--soft:#1a3024}
+body{background:radial-gradient(ellipse at 10% 0%,#174632 0,transparent 38%),radial-gradient(ellipse at 100% 18%,#173b2d 0,transparent 34%),#07120f;color:var(--ink)}
+.intro-screen{background:#07120f!important;color:#f4fff6!important}
+.intro-kicker,.intro-title span,.intro-bottom,.intro-topline{color:#b5f36b!important}
+.intro-line{background:#b5f36b!important}
+.intro-enter{background:linear-gradient(100deg,#b5f36b,#55d68a)!important;color:#102018!important;border-radius:13px!important}
+.help-card{border:1px solid #42654c;background:linear-gradient(130deg,#172f23,#12251d);border-radius:16px;padding:15px 17px;margin:12px 0 16px}
+.help-card h3{font-size:16px;margin:0 0 6px;color:#c9f99b}
+.help-card p{margin:0;color:#d4e5d8;font-size:14px;line-height:1.55}
+.help-card .help-steps{margin:9px 0 0;padding-left:19px;color:#c1d4c7;font-size:13px}
+.help-card .help-steps li{margin:4px 0}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
+.guide-item{background:#14291f;border:1px solid #34543e;border-radius:13px;padding:13px}
+.guide-item b{display:block;color:#c8f99a;margin-bottom:4px}
+.guide-item p{margin:0;color:#c3d4c8;font-size:13px}
+nav button{font-size:13px}
+.card h2{line-height:1.25}
+.hint{line-height:1.55}
+@media(max-width:520px){.help-card{padding:13px}.guide-grid{grid-template-columns:1fr}}
+
+
+/* Academia, posições e galeria de jogadores */
+.athlete-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.athlete-card{position:relative;min-height:185px;border-radius:15px;overflow:hidden;border:1px solid #3a5948;background:#142438}
+.athlete-card img{width:100%;height:185px;object-fit:cover;display:block;filter:saturate(.88)}
+.athlete-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#06120deF)}
+.athlete-card div{position:absolute;z-index:1;left:12px;right:8px;bottom:11px;display:flex;flex-direction:column;gap:2px}
+.athlete-card b{color:#f4fff6;font-size:15px}.athlete-card small{color:#d1e4d7;font-size:11px}
+.position-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.position-tile{display:flex;flex-direction:column;gap:5px;padding:14px 10px;border:1px solid #34543e;border-radius:13px;background:linear-gradient(145deg,#183427,#142438)}
+.position-tile span{font-size:25px}.position-tile b{color:#c9f99b}.position-tile small{font-size:11px;color:#c3d4c8}
+.academy-step{padding:12px 13px;margin:9px 0;border:1px solid #34543e;border-radius:12px;background:#14291f}
+.academy-step b{color:#c9f99b}.academy-step p{margin:4px 0 0;color:#c3d4c8;font-size:13px}
+@media(max-width:650px){.athlete-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.athlete-card,.athlete-card img{height:160px;min-height:160px}.position-tiles{grid-template-columns:repeat(2,1fr)}}
+
+
+/* Navegação inferior ampliada e deslizável */
+@media(max-width:650px){.mobile-dock{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none; -webkit-overflow-scrolling:touch;gap:4px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));}.mobile-dock::-webkit-scrollbar{display:none}.mobile-dock button{flex:0 0 68px;min-width:68px;font-size:10px;white-space:nowrap}.mobile-dock button span{font-size:18px}.mobile-dock button.dock-active{flex:0 0 72px}}
+
+
+/* SISTEMA VISUAL PROFISSIONAL — Futebol em Evolução */
+:root{
+ --bg:#07110e;--card:#101e18;--ink:#f4faf5;--muted:#a9b9ad;
+ --green:#b8f36b;--green2:#63d99a;--line:#294237;--soft:#182d23;
+ --gold:#f3cc72;--radius:18px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em}
+main{max-width:1160px;padding:clamp(12px,2.4vw,28px)}
+.hero{padding:clamp(25px,5vw,48px);border-radius:26px;background:linear-gradient(120deg,#102c22 0%,#14533c 58%,#213d29 100%);border:1px solid #8edb7850;box-shadow:0 20px 60px #0005}
+.hero small{font-size:10px;letter-spacing:2.4px;color:#c8f99b}
+.hero h1{font-size:clamp(27px,5vw,46px);letter-spacing:-1.5px;margin:12px 0 8px}
+.hero p{font-size:clamp(14px,2vw,16px);max-width:600px;color:#d4e8d9}
+nav{padding:10px 2px 16px;gap:8px;scrollbar-width:thin}
+nav button{font-size:12px;letter-spacing:.01em;border-radius:12px;padding:10px 13px;background:#111f19;border-color:#304b3c;color:#dcebe0}
+nav button.active{background:var(--green);color:#102016;border-color:var(--green);box-shadow:0 5px 18px #b8f36b22}
+.page{min-height:45vh}
+.card{border-radius:18px;border-color:#2b4438;background:linear-gradient(145deg,#13231b,#0f1c16);padding:clamp(16px,2.5vw,23px);box-shadow:0 10px 30px #0002;margin:14px 0}
+.card h2{font-size:clamp(18px,2.4vw,22px);letter-spacing:-.35px}
+.card h3{letter-spacing:-.2px}
+.muted,.hint,.small{color:#a9b9ad;line-height:1.6}
+.stats{gap:10px}.stat{border:1px solid #365341;border-radius:14px;padding:14px;background:linear-gradient(145deg,#1a3527,#172b22)}
+.stat b{font-size:clamp(20px,3vw,26px);letter-spacing:-.8px;color:#c5f58c}
+label{font-size:12px;letter-spacing:.02em;color:#dce9df;margin:13px 0}
+select,input,textarea{border-radius:12px;border-color:#365044;background:#0a1711;color:#f2faf4;padding:12px 13px;min-height:44px}
+select:focus,input:focus,textarea:focus{border-color:#b8f36b;box-shadow:0 0 0 3px #b8f36b20}
+.btn{border-radius:12px;padding:12px 16px;font-size:13px;letter-spacing:.015em}
+.primary{background:linear-gradient(110deg,#c5f58c,#72dfa0);color:#102016;box-shadow:0 7px 20px #83df7730}
+.secondary{background:#1d382a;color:#d7f6c0;border:1px solid #42644a}
+.danger{background:#432a2a;color:#ffc3b9;border:1px solid #71413b}
+.result{border-radius:14px;padding:16px;background:linear-gradient(135deg,#19382a,#173027);border-color:#426a4c}
+.exercise,.tip,.achievement,.academy-step{border-radius:13px;border-color:#304d3c;background:#14281e;padding:13px 15px}
+.pill{background:#294b31;color:#d2f8a8;padding:5px 10px;letter-spacing:.04em}
+.progress{height:10px;border-radius:99px;background:#263b30}.progress span{border-radius:99px}
+.welcome-strip{border-radius:19px;border-color:#41684a;background:linear-gradient(115deg,#173c2c,#142c28 70%,#263d28)}
+.feature-card{border-radius:18px;border-color:#3c5748;box-shadow:0 12px 30px #0003}
+.feature-overlay{background:linear-gradient(0deg,rgba(4,15,9,.96),rgba(8,18,13,.12) 78%)}
+.feature-copy>span{color:#c5f58c}.feature-copy b{color:#c5f58c}
+.quick-link{border-radius:13px;background:#13251b;border-color:#34513d;color:#e7f3e9;transition:transform .2s,border-color .2s}
+.quick-link:hover{transform:translateY(-2px);border-color:#a8e878}
+.athlete-card,.position-tile{border-radius:15px;border-color:#355341}
+footer{padding:28px 10px 34px;color:#81998a}
+button:focus-visible,[data-page]:focus-visible{outline:3px solid #c5f58c;outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+@media(max-width:650px){
+ body{padding-bottom:92px}main{padding:10px}.hero{padding:23px 19px;border-radius:21px}
+ .mobile-dock{left:8px;right:8px;bottom:7px;border-radius:17px;background:rgba(12,27,19,.94);border-color:#42604b;padding:7px 6px calc(7px + env(safe-area-inset-bottom));box-shadow:0 12px 36px #0009;backdrop-filter:blur(20px)}
+ .mobile-dock button{flex:0 0 70px;min-width:70px;padding:6px 2px;color:#9db2a2;font-size:10px;gap:4px}
+ .mobile-dock button span{font-size:19px}
+ .mobile-dock button.dock-active{background:#294b31;color:#d4f8aa;border:1px solid #507b4c}
+ .card{margin:11px 0;padding:16px;border-radius:16px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:380px){.stats{grid-template-columns:1fr 1fr}.mobile-dock button{flex-basis:65px;min-width:65px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* VISUAL PREMIUM — PRETO + VERMELHO */
+:root{--bg:#090909;--card:#151515;--ink:#f5f5f5;--muted:#aaa;--green:#ed202b;--green2:#ff4650;--line:#303030;--soft:#251113;--gold:#ffb1b5;--red:#ed202b;--shadow:0 14px 38px rgba(0,0,0,.32)}
+html{background:#090909;color-scheme:dark}body{background:radial-gradient(ellipse at 50% -15%,#321014 0%,#101010 42%,#080808 100%);color:var(--ink)}
+main{max-width:1120px;padding:18px 16px 110px}
+.hero{background:linear-gradient(120deg,#090909 0%,#241012 58%,#a90e19 100%);border:1px solid #542027;box-shadow:0 18px 44px #0008;border-radius:26px;padding:30px 26px}
+.hero:after{color:#ff343e;opacity:.18}.hero small,.eyebrow{color:#ff6870;letter-spacing:1.8px}
+nav{scrollbar-width:none;gap:8px;padding:8px 2px 14px}nav button{background:#171717!important;color:#ddd!important;border:1px solid #333!important;border-radius:13px!important;padding:10px 14px!important;transition:.2s}nav button.active,nav button[aria-current="page"]{background:#e51e2a!important;color:#fff!important;border-color:#e51e2a!important;box-shadow:0 5px 18px #e51e2a45}
+.card,.welcome-strip,.feature-card,.athlete-card,.stat,.tip{background:#151515!important;color:#f5f5f5;border:1px solid #303030!important;border-radius:20px;box-shadow:0 10px 28px #0005}
+.card{padding:20px}.card h2,.home-section-head h2{color:#fff}.muted,.small,.hint{color:#aaa!important}
+.btn.primary,.intro-enter,button.primary{background:linear-gradient(135deg,#f22a35,#b90f1b)!important;color:#fff!important;border:0!important;box-shadow:0 8px 22px #e51e2a40}
+.btn.secondary{background:#242424!important;color:#fff!important;border:1px solid #444!important}
+button,input,select,textarea{accent-color:#ed202b}input,select,textarea{background:#101010!important;color:#fff!important;border:1px solid #383838!important;border-radius:12px!important}input:focus,select:focus,textarea:focus{outline:2px solid #ed202b!important;border-color:#ed202b!important}
+.stat{background:linear-gradient(145deg,#1b1b1b,#111)!important}.stat b{color:#ff4a54}.progress{background:#333}.progress span{background:linear-gradient(90deg,#a90e19,#ff4b55)!important}
+.welcome-strip{background:linear-gradient(115deg,#1b1112,#261014)!important;border-color:#512027!important}.welcome-ball{color:#ed202b}.feature-card{border-color:#3a2527!important;overflow:hidden}.feature-overlay{background:linear-gradient(0deg,#080808ee,#08080815 75%)!important}.feature-card:hover{transform:translateY(-4px);transition:.22s}
+.intro-screen{background:#080808!important}.intro-shade{background:linear-gradient(90deg,#080808ed 0%,#14090a9c 58%,#08080855)!important}.intro-title span{color:#f32c37!important}.intro-kicker{color:#ff6870!important}.intro-enter{border-radius:14px!important}
+.mobile-dock{background:#101010f2!important;border:1px solid #383838!important;box-shadow:0 10px 40px #000b!important;backdrop-filter:blur(18px)}.mobile-dock button{color:#aaa!important}.mobile-dock button.dock-active{color:#ff4650!important}.mobile-dock button.dock-active span{color:#ff4650!important}
+.pill,.tag{background:#351317!important;color:#ff9aa0!important;border:1px solid #6d252c!important}
+/* Galeria de atletas */
+.pro-player-section{margin:22px 0;padding:22px;background:linear-gradient(145deg,#171717,#100d0e);border:1px solid #3b2528;border-radius:24px;box-shadow:var(--shadow)}
+.pro-player-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}.pro-player-heading h2{margin:5px 0;color:#fff;font-size:clamp(22px,4vw,30px)}.pro-player-heading p{margin:0;color:#aaa;font-size:13px}
+.pro-player-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pro-player{position:relative;min-height:170px;overflow:hidden;border-radius:18px;padding:15px;background:linear-gradient(145deg,#292929,#151515);border:1px solid #393939;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.pro-player:before{content:"";position:absolute;z-index:-1;width:145px;height:145px;border-radius:50%;right:-38px;top:-36px;background:var(--glow,#d91f2a);opacity:.26;filter:blur(2px)}
+.pro-player:after{content:attr(data-number);position:absolute;right:12px;bottom:-20px;font-size:112px;font-weight:950;line-height:1;color:#fff;opacity:.055;z-index:-1}
+.pro-player-top{display:flex;justify-content:space-between;align-items:center}.pro-player-avatar{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,var(--glow,#e51e2a),#211);font-size:19px;font-weight:900;color:#fff;box-shadow:0 7px 18px #0008}.pro-player-country{font-size:12px;color:#ddd;background:#ffffff12;border:1px solid #ffffff1c;border-radius:20px;padding:5px 8px}.pro-player h3{font-size:18px;margin:12px 0 2px;color:#fff}.pro-player small{color:#bbb}.pro-player-role{display:inline-block;margin-top:8px;color:#ff8b91;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+@media(max-width:650px){.pro-player-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pro-player{min-height:158px;padding:13px}.pro-player-avatar{width:47px;height:47px}.pro-player-section{padding:16px}.hero{padding:23px 19px}}
+@media(max-width:360px){.pro-player-grid{grid-template-columns:1fr}}
+
 </style></head>
-<body><main>
+<body>
+<section aria-label="Abertura Futebol em Evolução" class="intro-screen" id="introScreen">
+<div class="intro-photo"></div><div class="intro-shade"></div>
+<div class="intro-topline"><span>FE / ACADEMY</span><span>DESENVOLVIMENTO • FUTEBOL</span></div>
+<div class="intro-content">
+<div class="intro-kicker"><span class="intro-line"></span> SUA JORNADA COMEÇA AGORA</div>
+<div class="intro-title">FUTEBOL<br/><span>EM EVOLUÇÃO.</span></div>
+<p class="intro-subtitle">Treine com inteligência. Acompanhe seu progresso. Evolua dentro de campo.</p>
+<button class="intro-enter" id="enterSite" type="button">ENTRAR NO CAMPO <span aria-hidden="true">↗</span></button>
+</div>
+<div class="intro-bottom"><span>01 — FOCO</span><span>02 — TREINO</span><span>03 — EVOLUÇÃO</span></div>
+</section>
+<main>
 <header class="hero"><small>SEU ESPAÇO DE TREINAMENTO</small><h1>Futebol em Evolução ⚽</h1><p>Organize seus treinos, cuide da alimentação e acompanhe seus hábitos de evolução.</p></header>
 <nav>
-<button class="active" data-page="inicio">Início</button><button data-page="treinos">⚽ Treinos</button><button data-page="prato">🥗 Meu Prato</button><button data-page="rotina">📅 Rotina</button><button data-page="dicas">🧠 Dicas</button><button data-page="historico">📊 Progresso</button>
+<button class="active" data-page="inicio" type="button">Início</button><button data-page="perfil" type="button">👤 Perfil</button><button data-page="missoes" type="button">🏆 Missões</button><button data-page="biblioteca" type="button">📚 Exercícios</button><button data-page="treinos" type="button">⚽ Treinos</button><button data-page="prato" type="button">🥗 Meu Prato</button><button data-page="rotina" type="button">📅 Rotina</button><button data-page="dicas" type="button">🧠 Dicas</button><button data-page="historico" type="button">📊 Progresso</button><button data-page="tatico" type="button">🧠 Tática</button><button data-page="estilo" type="button">🎮 Meu estilo</button><button data-page="academia" type="button">🏋️ Academia</button><button data-page="posicoes" type="button">📍 Posições</button>
 </nav>
-
+<div aria-label="Navegação principal" class="mobile-dock"><button class="dock-active" data-page="inicio" type="button"><span>⌂</span>Início</button><button data-page="treinos" type="button"><span>⚽</span>Treinos</button><button data-page="historico" type="button"><span>▥</span>Progresso</button><button data-page="missoes" type="button"><span>🏆</span>Missões</button><button data-page="perfil" type="button"><span>◉</span>Perfil</button><button data-page="prato" type="button"><span>🥗</span>Meu Prato</button><button data-page="rotina" type="button"><span>📅</span>Rotina</button><button data-page="tatico" type="button"><span>🧠</span>Tática</button><button data-page="estilo" type="button"><span>🎮</span>Meu estilo</button><button data-page="academia" type="button"><span>🏋️</span>Academia</button><button data-page="posicoes" type="button"><span>📍</span>Posições</button><button data-page="biblioteca" type="button"><span>📚</span>Exercícios</button><button data-page="dicas" type="button"><span>💡</span>Dicas</button></div>
 <section class="page active" id="inicio">
- <div class="card"><h2>Seu painel</h2><p class="muted">Um resumo do que você já registrou neste aparelho.</p>
- <div class="stats"><div class="stat"><b id="countMeals">0</b><span class="small">refeições analisadas</span></div><div class="stat"><b id="countWorkouts">0</b><span class="small">treinos registrados</span></div><div class="stat"><b id="countDays">0</b><span class="small">dias com registros</span></div></div></div>
- <div class="card"><h2>Comece por aqui</h2><div class="tip"><b>⚽ Monte um treino</b><p class="muted">Escolha local, duração, nível e se tem bola.</p><button class="btn secondary" data-go="treinos">Abrir gerador</button></div><div class="tip"><b>🥗 Avalie sua refeição</b><p class="muted">Escreva o que pretende comer e veja ideias para equilibrar.</p><button class="btn secondary" data-go="prato">Abrir Meu Prato</button></div><div class="tip"><b>📅 Organize a semana</b><p class="muted">Marque os dias em que treinou e registre observações.</p><button class="btn secondary" data-go="rotina">Ver rotina</button></div></div>
- <div class="card"><h2>Lembrete do jogador</h2><p>Melhorar no futebol depende de prática consistente, descanso, alimentação variada e paciência. Não precisa fazer treino pesado todos os dias.</p></div>
-</section>
 
+<div class="welcome-strip"><div><span class="eyebrow">PAINEL DO JOGADOR</span><h2>Hoje é dia de evoluir.</h2><p>Pequenos avanços, todos os dias.</p></div><div class="welcome-ball">⚽</div></div>
+<div class="card"><h2>Seu painel</h2><p class="muted">Um resumo do que você já registrou neste aparelho.</p>
+<div class="stats"><div class="stat"><b id="countMeals">0</b><span class="small">refeições analisadas</span></div><div class="stat"><b id="countWorkouts">0</b><span class="small">treinos registrados</span></div><div class="stat"><b id="countDays">0</b><span class="small">dias com registros</span></div></div></div>
+<div class="home-section-head"><div><span class="eyebrow">EXPLORE A PLATAFORMA</span><h2>Seu próximo passo</h2></div><span class="home-index">03 EXPERIÊNCIAS</span></div>
+<div class="feature-grid">
+<article class="feature-card feature-training" data-go="treinos" role="button" tabindex="0"><img alt="Campo de futebol iluminado" src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/><div class="feature-overlay"></div><div class="feature-copy"><span>01 / PREPARAÇÃO</span><h3>Monte seu treino</h3><p>Uma sessão feita para seu momento.</p><b>EXPLORAR TREINOS ↗</b></div></article>
+<article class="feature-card feature-progress" data-go="historico" role="button" tabindex="0"><img alt="Estádio de futebol visto de cima" src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/><div class="feature-overlay"></div><div class="feature-copy"><span>02 / DESEMPENHO</span><h3>Acompanhe a evolução</h3><p>Veja seus registros e sua constância.</p><b>VER PROGRESSO ↗</b></div></article>
+<article class="feature-card feature-library" data-go="biblioteca" role="button" tabindex="0"><img alt="Jogadores treinando futebol" src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/><div class="feature-overlay"></div><div class="feature-copy"><span>03 / FUNDAMENTOS</span><h3>Biblioteca de exercícios</h3><p>Encontre ideias para praticar cada fundamento.</p><b>VER EXERCÍCIOS ↗</b></div></article>
+</div>
+
+
+<section class="pro-player-section" aria-label="Jogadores em destaque">
+  <div class="pro-player-heading"><div><span class="eyebrow">CRAQUES QUE INSPIRAM</span><h2>Estrelas do futebol</h2><p>Conheça atletas e observe o que cada um acrescenta ao jogo.</p></div><span class="home-index">06 ATLETAS</span></div>
+  <div class="pro-player-grid">
+    <article class="pro-player" data-number="10" style="--glow:#168b57"><div class="pro-player-top"><div class="pro-player-avatar">N10</div><span class="pro-player-country">🇧🇷 Brasil</span></div><div><h3>Neymar Jr.</h3><small>Drible, criatividade e passe.</small><span class="pro-player-role">Atacante</span></div></article>
+    <article class="pro-player" data-number="7" style="--glow:#278b55"><div class="pro-player-top"><div class="pro-player-avatar">V7</div><span class="pro-player-country">🇧🇷 Brasil</span></div><div><h3>Vini Jr.</h3><small>Velocidade e improviso.</small><span class="pro-player-role">Atacante</span></div></article>
+    <article class="pro-player" data-number="10" style="--glow:#4b8bd8"><div class="pro-player-top"><div class="pro-player-avatar">LM</div><span class="pro-player-country">🇦🇷 Argentina</span></div><div><h3>Lionel Messi</h3><small>Visão, controle e decisão.</small><span class="pro-player-role">Atacante</span></div></article>
+    <article class="pro-player" data-number="9" style="--glow:#3159c7"><div class="pro-player-top"><div class="pro-player-avatar">KM</div><span class="pro-player-country">🇫🇷 França</span></div><div><h3>Kylian Mbappé</h3><small>Arranque e finalização.</small><span class="pro-player-role">Atacante</span></div></article>
+    <article class="pro-player" data-number="7" style="--glow:#bd2734"><div class="pro-player-top"><div class="pro-player-avatar">CR7</div><span class="pro-player-country">🇵🇹 Portugal</span></div><div><h3>Cristiano Ronaldo</h3><small>Posicionamento e finalização.</small><span class="pro-player-role">Atacante</span></div></article>
+    <article class="pro-player" data-number="10" style="--glow:#168b57"><div class="pro-player-top"><div class="pro-player-avatar">M10</div><span class="pro-player-country">🇧🇷 Brasil</span></div><div><h3>Marta</h3><small>Habilidade e inteligência.</small><span class="pro-player-role">Atacante</span></div></article>
+  </div>
+</section>
+<div class="card" id="playerCentral"><span class="eyebrow">CENTRAL DO JOGADOR</span><h2>Seu próximo passo</h2><p class="muted">Seu painel de desenvolvimento em um só lugar.</p><div class="stats"><div class="stat"><b id="centralLevel">1</b><span class="small">nível</span></div><div class="stat"><b id="centralSessions">0</b><span class="small">treinos</span></div><div class="stat"><b id="centralStreak">0</b><span class="small">dias ativos</span></div></div><div class="tip"><b>Objetivo recomendado</b><p class="muted" id="centralAdvice">Registre seu perfil e seus treinos para receber sugestões.</p></div><div class="row"><button class="btn secondary" data-go="treinos" type="button">Gerar próximo treino</button><button class="btn secondary" data-go="historico" type="button">Ver evolução</button></div></div>
+</section>
+<section class="page" id="perfil">
+<div class="card"><h2>Perfil do jogador 👤</h2><p class="muted">Personalize seu espaço e acompanhe sua experiência.</p>
+<label>Nome ou apelido<input id="playerName" maxlength="24" placeholder="Como quer ser chamado?"/></label>
+<label>Posição<select id="playerPosition"><option>Atacante</option><option>Meio-campo</option><option>Volante</option><option>Lateral</option><option>Zagueiro</option><option>Goleiro</option><option>Prefiro não definir</option></select></label>
+<label>Pé dominante<select id="dominantFoot"><option>Direito</option><option>Esquerdo</option><option>Ambos</option></select></label>
+<button class="btn primary" id="saveProfile" type="button">Salvar perfil</button><p class="small" id="profileSaved"></p></div>
+<div class="card"><h2>Nível e experiência</h2><div class="stats"><div class="stat"><b id="playerLevel">1</b><span class="small">nível</span></div><div class="stat"><b id="playerXP">0</b><span class="small">XP total</span></div><div class="stat"><b id="playerSessions">0</b><span class="small">treinos</span></div></div><p class="small" id="xpNext"></p><div class="progress"><span id="xpBar"></span></div><p class="hint">Você ganha XP ao registrar treinos e concluir missões. O XP é apenas uma forma de acompanhar constância, não mede talento.</p></div>
+<div class="card"><h2>Fundamentos praticados</h2><div id="skillProgress"></div><p class="hint">Os indicadores mostram quantas sessões você registrou em cada foco; não são notas de habilidade.</p></div>
+<div class="card"><h2>Conquistas do jogador 🏅</h2><div id="achievements"></div></div>
+</section>
+<section class="page" id="estilo">
+<div class="card"><span class="eyebrow">IDENTIDADE EM CAMPO</span><h2>Simulador de estilo de jogador 🎮</h2><p class="muted">Escolha características que quer desenvolver. O simulador monta desafios para experimentar seu próprio jeito de jogar — sem tentar copiar exatamente outro atleta.</p>
+<div class="grid">
+<label>Seu estilo preferido<select id="styleType"><option value="criativo">Criativo e habilidoso</option><option value="veloz">Rápido e vertical</option><option value="organizador">Organizador de jogo</option><option value="finalizador">Atacante e finalizador</option><option value="marcador">Defensivo e intenso</option><option value="completo">Completo e equilibrado</option></select></label>
+<label>O que quer melhorar primeiro?<select id="styleGoal"><option>Drible e mudança de direção</option><option>Visão de jogo e passe</option><option>Condução em velocidade</option><option>Finalização e posicionamento</option><option>Marcação e antecipação</option><option>Domínio orientado com os dois pés</option></select></label>
+<label>Onde vai praticar?<select id="stylePlace"><option>Quintal ou espaço pequeno</option><option>Campo</option><option>Quadra</option></select></label>
+<label>Tem bola?<select id="styleBall"><option>Com bola</option><option>Sem bola</option></select></label>
+</div><button class="btn primary" id="buildStyle" type="button">Criar meus desafios</button><div class="result" id="styleResult">Seu estilo e seus desafios aparecerão aqui.</div>
+</div>
+<div class="card"><h3>Regra de ouro</h3><p class="muted">Use referências para aprender, mas desenvolva suas próprias decisões. O melhor estilo é aquele que funciona para você e ajuda o time.</p></div>
+</section>
+<section class="page" id="missoes">
+<div class="card"><h2>Missões do dia 🏆</h2><p class="muted">Escolha atividades adequadas ao seu dia. Descanso também faz parte da evolução.</p><div id="dailyMissions"></div><p class="small" id="missionStatus"></p></div>
+<div class="card"><h2>Desafio da semana 🎯</h2><p class="muted">Escolha uma meta simples e acompanhe sua conclusão.</p><label>Minha meta<select id="weeklyChallenge"><option>Treinar o pé menos utilizado em 2 sessões</option><option>Fazer 3 sessões técnicas curtas</option><option>Observar 5 lances e identificar boas decisões</option><option>Treinar passe e domínio com qualidade</option><option>Respeitar os dias de descanso planejados</option></select></label><button class="btn secondary" id="saveChallenge" type="button">Salvar desafio</button><p class="small" id="challengeSaved"></p></div>
+<div class="card"><h2>Desafio de inteligência</h2><p>Assista a um lance de futebol e pause antes da decisão do jogador. Identifique duas opções possíveis: passe, condução ou proteção. Depois veja o que aconteceu.</p><span class="pill">Missão sem equipamento</span></div>
+</section>
+<section class="page" id="biblioteca">
+<div class="card"><h2>Biblioteca de exercícios 📚</h2><p class="muted">Escolha um fundamento para ver ideias de prática.</p><label>Fundamento<select id="libraryFocus"><option>Domínio</option><option>Passe</option><option>Condução</option><option>Drible</option><option>Finalização</option><option>Proteção de bola</option><option>Visão de jogo</option></select></label><div class="result" id="libraryResult"></div></div>
+<div class="card"><h2>Como praticar melhor</h2><ul class="list"><li>Comece devagar e priorize a técnica.</li><li>Use os dois pés, sem pressa.</li><li>Faça pausas e ajuste o treino ao espaço disponível.</li><li>Se estiver cansado, escolha recuperação em vez de forçar.</li></ul></div>
+</section>
+<section class="page" id="academia">
+<div class="card"><span class="eyebrow">TREINO POR FUNDAMENTO</span><h2>Academia de habilidades 🏋️</h2><p class="muted">Escolha uma habilidade e veja uma sequência de exercícios para praticar com qualidade, respeitando seu espaço e seu ritmo.</p>
+<div class="grid"><label>Fundamento<select id="academySkill"><option>Domínio</option><option>Passe</option><option>Condução</option><option>Drible</option><option>Visão de jogo</option><option>Finalização</option><option>Proteção de bola</option><option>Coordenação</option></select></label><label>Nível de prática<select id="academyLevel"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></label><label>Onde vai praticar?<select id="academyPlace"><option>Espaço pequeno</option><option>Campo</option><option>Quadra</option></select></label></div>
+<button class="btn primary" id="academyGenerate" type="button">Montar minha sequência</button><div aria-live="polite" class="result" id="academyResult">Escolha as opções e monte sua sequência de habilidades.</div>
+</div>
+<div class="card"><h2>Como aproveitar a academia</h2><div class="tip"><b>Qualidade antes de velocidade</b><p class="muted">Faça os movimentos com controle e aumente a dificuldade aos poucos.</p></div><div class="tip"><b>Faça pausas</b><p class="muted">Intercale prática e descanso. Se sentir dor, tontura ou mal-estar, pare e avise um responsável.</p></div></div>
+</section>
+<section class="page" id="posicoes">
+<div class="card"><span class="eyebrow">ENTENDA SUA FUNÇÃO</span><h2>Simulador de posições 📍</h2><p class="muted">Selecione uma posição para conhecer responsabilidades, características importantes e situações para observar durante uma partida.</p>
+<label>Qual posição quer conhecer?<select id="positionSimulator"><option>Atacante</option><option>Meio-campo</option><option>Volante</option><option>Lateral</option><option>Zagueiro</option><option>Goleiro</option></select></label>
+<button class="btn primary" id="positionExplore" type="button">Explorar posição</button><div aria-live="polite" class="result" id="positionResult">Escolha uma posição para ver suas características.</div>
+</div>
+<div class="card"><h2>Jogadores em destaque</h2><p class="muted">Quatro funções fundamentais para entender o jogo coletivo.</p><div class="position-tiles"><div class="position-tile"><span>⚽</span><b>Atacar</b><small>Oferecer opções e finalizar</small></div><div class="position-tile"><span>🧠</span><b>Organizar</b><small>Conectar defesa e ataque</small></div><div class="position-tile"><span>🛡️</span><b>Defender</b><small>Proteger espaços e cobrir</small></div><div class="position-tile"><span>🧤</span><b>Guardar</b><small>Orientar a defesa e proteger o gol</small></div></div></div>
+</section>
 <section class="page" id="treinos">
- <div class="card"><h2>Gerador de treinos</h2><p class="muted">Monte uma sessão compatível com seu espaço e equipamento.</p>
- <div class="grid">
- <label>Local<select id="local"><option>Casa</option><option>Campo</option><option>Areia</option></select></label>
- <label>Equipamento<select id="bola"><option>Sem bola</option><option>Com bola</option></select></label>
- <label>Duração<select id="tempo"><option>15</option><option selected>20</option><option>30</option><option>45</option><option>60</option></select></label>
- <label>Nível<select id="nivel"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></label>
- <label>Foco<select id="foco"><option>Aleatório</option><option>Coordenação</option><option>Condução</option><option>Drible</option><option>Passe e domínio</option><option>Finalização</option><option>Velocidade e agilidade</option><option>Resistência</option><option>Inteligência de jogo</option></select></label>
- </div><button class="btn primary" id="gerar">Gerar meu treino</button><div id="treinoResult" class="result" aria-live="polite">Seu treino aparecerá aqui.</div>
- <div class="row"><button class="btn secondary" id="saveWorkout">Salvar treino realizado</button><button class="btn secondary" onclick="window.print()">Imprimir treino</button></div><p class="hint">O treino gerado é uma sugestão. Faça em espaço livre, adapte a intensidade e pare se sentir dor, tontura ou mal-estar.</p></div>
+<div class="card"><h2>Gerador de treinos</h2><p class="muted">Monte uma sessão compatível com seu espaço e equipamento.</p>
+<div class="grid">
+<label>Local<select id="local"><option>Casa</option><option>Campo</option><option>Areia</option></select></label>
+<label>Equipamento<select id="bola"><option>Sem bola</option><option>Com bola</option></select></label>
+<label>Duração<select id="tempo"><option>15</option><option selected="">20</option><option>30</option><option>45</option><option>60</option></select></label>
+<label>Nível<select id="nivel"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></label>
+<label>Foco<select id="foco"><option>Aleatório</option><option>Coordenação</option><option>Condução</option><option>Drible</option><option>Passe e domínio</option><option>Finalização</option><option>Velocidade e agilidade</option><option>Resistência</option><option>Inteligência de jogo</option><option>Pé fraco</option><option>Recuperação e mobilidade</option></select></label>
+<label>Objetivo da sessão<select id="trainingGoal"><option>Equilibrado</option><option>Melhorar meu pé fraco</option><option>Explosão e velocidade</option><option>Controle e drible</option><option>Leitura de jogo</option><option>Recuperação leve</option></select></label>
+<label>Modo de treino<select id="trainingMode"><option value="personalizado">Personalizado</option><option value="rapido">Rápido</option><option value="completo">Completo</option><option value="messi">Inspirado no estilo Messi</option></select></label>
+</div><button class="btn primary" id="gerar" type="button">Gerar meu treino inteligente</button><div aria-live="polite" class="result" id="treinoResult">Seu treino aparecerá aqui.</div>
+<div class="row"><button class="btn secondary" id="saveWorkout" type="button">Salvar treino realizado</button><button class="btn secondary" onclick="window.print()" type="button">Imprimir treino</button></div><p class="hint">O treino gerado é uma sugestão. Faça em espaço livre, adapte a intensidade e pare se sentir dor, tontura ou mal-estar.</p></div>
+<div class="card" id="smartCoach">
+<span class="eyebrow">FE / TREINADOR PESSOAL</span>
+<h2>Treinador inteligente 🧠⚽</h2>
+<p class="muted">Conte como você está hoje. O treinador analisa seu perfil e os treinos registrados neste aparelho para sugerir um próximo passo.</p>
+<div class="grid">
+<label>Como está seu corpo hoje?
+    <select id="coachEnergy"><option value="bem">Estou bem e disposto</option><option value="medio">Um pouco cansado</option><option value="alto">Muito cansado ou dolorido</option></select>
+</label>
+<label>O que quer desenvolver?
+    <select id="coachGoal"><option value="equilibrado">Evoluir no geral</option><option value="Drible">Drible e controle de bola</option><option value="Passe e domínio">Passe e domínio</option><option value="Condução">Condução de bola</option><option value="Pé fraco">Pé menos utilizado</option><option value="Inteligência de jogo">Inteligência de jogo</option><option value="Velocidade e agilidade">Velocidade e agilidade</option><option value="Finalização">Finalização</option></select>
+</label>
+<label>Onde vai treinar?
+    <select id="coachPlace"><option>Casa</option><option>Campo</option><option>Areia</option></select>
+</label>
+<label>Tem bola disponível?
+    <select id="coachBall"><option>Com bola</option><option>Sem bola</option></select>
+</label>
+<label>Quanto tempo tem?
+    <select id="coachTime"><option>15</option><option selected="">20</option><option>30</option><option>45</option></select>
+</label>
+</div>
+<button class="btn primary" id="askCoach" type="button">Consultar treinador</button>
+<div aria-live="polite" class="result" id="coachAnswer">Responda às perguntas e toque em “Consultar treinador” para receber uma orientação.</div>
+<button class="btn secondary hidden" id="coachApply" type="button">Usar recomendação no gerador de treino</button>
+<p class="hint">O treinador usa regras de orientação e seus registros locais; não é uma pessoa nem uma IA conectada à internet. Se houver dor, tontura ou mal-estar, não treine e procure ajuda de um responsável.</p>
+</div>
 </section>
-
 <section class="page" id="prato">
- <div class="card"><h2>Meu Prato 🥗</h2><p class="muted">Escreva o que pretende comer. Receba uma análise educativa, sem classificar alimentos como proibidos.</p>
- <label>O que você vai comer?<textarea id="meal" placeholder="Ex.: cuscuz, dois ovos, banana e água..."></textarea></label>
- <label>Momento da refeição<select id="when"><option>Refeição normal</option><option>Antes do treino</option><option>Depois do treino</option><option>Lanche</option></select></label>
- <button class="btn primary" id="avaliar">Analisar refeição</button><div id="mealResult" class="result hidden" aria-live="polite"></div>
- <p class="hint">A análise automática identifica palavras e grupos alimentares; não substitui nutricionista e pode não reconhecer todos os ingredientes. Não calcula calorias nem define dieta individual.</p></div>
- <div class="card"><h3>Ideias para variar</h3><div class="grid"><div class="tip"><b>🌽 Cuscuz + ovo + fruta</b><p class="muted">Combina energia, proteína e fruta.</p></div><div class="tip"><b>🍚 Arroz + feijão + frango</b><p class="muted">Uma combinação comum e variada.</p></div><div class="tip"><b>🥛 Iogurte + aveia + banana</b><p class="muted">Uma opção prática de lanche.</p></div><div class="tip"><b>🥪 Pão + queijo + fruta</b><p class="muted">Pode compor um lanche simples.</p></div></div></div>
+<div class="card"><h2>Meu Prato 🥗</h2><p class="muted">Escreva o que pretende comer. Receba uma análise educativa, sem classificar alimentos como proibidos.</p>
+<label>O que você vai comer?<textarea id="meal" placeholder="Ex.: cuscuz, dois ovos, banana e água..."></textarea></label>
+<label>Momento da refeição<select id="when"><option>Refeição normal</option><option>Antes do treino</option><option>Depois do treino</option><option>Lanche</option></select></label>
+<button class="btn primary" id="avaliar" type="button">Analisar refeição</button><div aria-live="polite" class="result hidden" id="mealResult"></div>
+<p class="hint">A análise automática identifica palavras e grupos alimentares; não substitui nutricionista e pode não reconhecer todos os ingredientes. Não calcula calorias nem define dieta individual.</p></div>
+<div class="card"><h3>Ideias para variar</h3><div class="grid"><div class="tip"><b>🌽 Cuscuz + ovo + fruta</b><p class="muted">Combina energia, proteína e fruta.</p></div><div class="tip"><b>🍚 Arroz + feijão + frango</b><p class="muted">Uma combinação comum e variada.</p></div><div class="tip"><b>🥛 Iogurte + aveia + banana</b><p class="muted">Uma opção prática de lanche.</p></div><div class="tip"><b>🥪 Pão + queijo + fruta</b><p class="muted">Pode compor um lanche simples.</p></div></div></div>
 </section>
-
 <section class="page" id="rotina">
- <div class="card"><h2>Minha rotina semanal 📅</h2><p class="muted">Use como lembrete flexível. Alterne dias de atividade e recuperação.</p>
- <div id="week"></div><label>Observação da semana<textarea id="weekNote" placeholder="Ex.: treinei passe na terça; descansei na quarta..."></textarea></label><button class="btn primary" id="saveWeek">Salvar rotina</button><div id="weekSaved" class="small"></div></div>
- <div class="card"><h3>Exemplo de organização equilibrada</h3><ul class="list"><li>2–3 dias de fundamentos técnicos, conforme disposição.</li><li>1–2 dias de coordenação ou condicionamento leve/moderado.</li><li>1 ou mais dias de descanso ou atividade leve.</li><li>Inclua aquecimento e volta à calma.</li></ul><p class="hint">Ajuste com seu treinador ou responsável. Não é necessário treinar forte diariamente.</p></div>
+<div class="card"><h2>Minha rotina semanal 📅</h2><p class="muted">Use como lembrete flexível. Alterne dias de atividade e recuperação.</p>
+<div id="week"></div><label>Observação da semana<textarea id="weekNote" placeholder="Ex.: treinei passe na terça; descansei na quarta..."></textarea></label><button class="btn primary" id="saveWeek" type="button">Salvar rotina</button><div class="small" id="weekSaved"></div></div>
+<div class="card"><h2>Gerador de rotina semanal inteligente 🗓️</h2><p class="muted">Monte uma semana que considera sua disponibilidade, espaço e recuperação.</p>
+<div class="grid">
+<label>Dias para treino extra<select id="weeklyDays"><option value="2">2 dias</option><option selected="" value="3">3 dias</option><option value="4">4 dias</option></select></label>
+<label>Tempo por sessão<select id="weeklyDuration"><option value="15">15 minutos</option><option selected="" value="20">20 minutos</option><option value="30">30 minutos</option><option value="45">45 minutos</option></select></label>
+<label>Local principal<select id="weeklyPlace"><option>Quintal ou espaço pequeno</option><option>Campo</option><option>Quadra</option></select></label>
+<label>Equipamento<select id="weeklyBall"><option>Com bola</option><option>Sem bola</option></select></label>
+<label>Prioridade<select id="weeklyFocus"><option>Equilibrar todos os fundamentos</option><option>Drible e controle</option><option>Passe e domínio</option><option>Finalização</option><option>Velocidade e coordenação</option><option>Inteligência tática</option></select></label>
+</div><button class="btn primary" id="makeWeeklyPlan" type="button">Gerar minha rotina semanal</button><div class="result" id="weeklyPlanResult">Sua rotina personalizada aparecerá aqui.</div><div class="row"><button class="btn secondary" id="saveGeneratedWeek" type="button">Salvar rotina gerada</button><button class="btn secondary" id="printGeneratedWeek" onclick="window.print()" type="button">Imprimir semana</button></div><p class="hint">A rotina é uma sugestão ajustável. Peladas e treinos da equipe também contam como carga; substitua uma sessão extra por jogo ou descanso quando necessário.</p></div>
+<div class="card"><h3>Exemplo de organização equilibrada</h3><ul class="list"><li>2–3 dias de fundamentos técnicos, conforme disposição.</li><li>1–2 dias de coordenação ou condicionamento leve/moderado.</li><li>1 ou mais dias de descanso ou atividade leve.</li><li>Inclua aquecimento e volta à calma.</li></ul><p class="hint">Ajuste com seu treinador ou responsável. Não é necessário treinar forte diariamente.</p></div>
 </section>
-
+<section class="page" id="tatico">
+<div class="card"><span class="eyebrow">LEITURA DE JOGO</span><h2>Laboratório tático 🧠</h2><p class="muted">Treine sua tomada de decisão com situações fictícias. Pense antes de revelar a análise.</p>
+<label>Escolha uma situação<select id="tacticalScenario"><option value="receber">Receber de costas com um adversário perto</option><option value="espaco">Receber de frente com espaço à frente</option><option value="pressao">Seu time está pressionado perto da própria área</option><option value="superioridade">Dois companheiros contra um defensor</option><option value="perda">Você perdeu a bola e o adversário iniciou o contra-ataque</option></select></label>
+<label>Qual seria sua primeira decisão?<select id="tacticalChoice"><option>Observar antes de receber e proteger a bola</option><option>Conduzir imediatamente para frente</option><option>Passar para o companheiro livre</option><option>Recuar e reorganizar a jogada</option><option>Pressionar para recuperar a bola</option></select></label>
+<button class="btn primary" id="analyzeTactic" type="button">Analisar minha decisão</button><div class="result" id="tacticalResult">Escolha a situação e sua decisão para receber uma análise.</div>
+</div>
+<div class="card"><h3>Hábitos de um jogador inteligente</h3><ul class="list"><li>Olhe ao redor antes de receber.</li><li>Confira onde estão os companheiros e adversários.</li><li>Use o corpo para proteger a bola sem fazer falta.</li><li>Depois de passar, movimente-se para oferecer outra opção.</li><li>Quando perder a bola, reaja de acordo com a posição e a segurança do time.</li></ul></div>
+</section>
 <section class="page" id="dicas">
- <div class="card"><h2>Inteligência de jogo 🧠</h2>
- <div class="tip"><b>1. Antes de receber</b><p class="muted">Olhe ao redor para identificar companheiros, adversários e espaços.</p></div>
- <div class="tip"><b>2. Domínio orientado</b><p class="muted">Tente receber a bola já preparando a próxima ação.</p></div>
- <div class="tip"><b>3. Use os dois pés</b><p class="muted">Pratique os dois lados para ter mais opções em campo.</p></div>
- <div class="tip"><b>4. Decida com calma</b><p class="muted">Driblar, passar ou proteger depende do espaço e da situação.</p></div>
- <div class="tip"><b>5. Observe antes de acelerar</b><p class="muted">Identifique onde está o espaço livre antes de conduzir a bola.</p></div>
- </div>
- <div class="card"><h2>Fundamentos</h2><div class="grid"><div class="tip"><b>Domínio</b><p class="muted">Amortecer e direcionar a bola para facilitar a próxima jogada.</p></div><div class="tip"><b>Passe</b><p class="muted">Ajustar força e direção conforme distância e posição do companheiro.</p></div><div class="tip"><b>Condução</b><p class="muted">Manter a bola próxima e levantar a cabeça para observar o campo.</p></div><div class="tip"><b>Proteção</b><p class="muted">Usar o corpo para manter o adversário longe da bola sem empurrar.</p></div></div></div>
+<div class="card"><h2>Inteligência de jogo 🧠</h2>
+<div class="tip"><b>1. Antes de receber</b><p class="muted">Olhe ao redor para identificar companheiros, adversários e espaços.</p></div>
+<div class="tip"><b>2. Domínio orientado</b><p class="muted">Tente receber a bola já preparando a próxima ação.</p></div>
+<div class="tip"><b>3. Use os dois pés</b><p class="muted">Pratique os dois lados para ter mais opções em campo.</p></div>
+<div class="tip"><b>4. Decida com calma</b><p class="muted">Driblar, passar ou proteger depende do espaço e da situação.</p></div>
+<div class="tip"><b>5. Observe antes de acelerar</b><p class="muted">Identifique onde está o espaço livre antes de conduzir a bola.</p></div>
+</div>
+<div class="card"><h2>Fundamentos</h2><div class="grid"><div class="tip"><b>Domínio</b><p class="muted">Amortecer e direcionar a bola para facilitar a próxima jogada.</p></div><div class="tip"><b>Passe</b><p class="muted">Ajustar força e direção conforme distância e posição do companheiro.</p></div><div class="tip"><b>Condução</b><p class="muted">Manter a bola próxima e levantar a cabeça para observar o campo.</p></div><div class="tip"><b>Proteção</b><p class="muted">Usar o corpo para manter o adversário longe da bola sem empurrar.</p></div></div></div>
 </section>
-
 <section class="page" id="historico">
- <div class="card"><h2>Progresso e histórico</h2><p class="muted">Seus registros ficam salvos neste navegador.</p><div id="history"></div><button class="btn danger" id="clearHistory">Apagar histórico deste aparelho</button></div>
+<div class="card"><h2>Progresso e histórico</h2><p class="muted">Seus registros ficam salvos neste navegador.</p><div class="stats" id="performanceStats"></div><div id="history"></div><button class="btn danger" id="clearHistory" type="button">Apagar histórico deste aparelho</button></div>
+<div class="card"><h2>Diário do jogador 📝</h2><p class="muted">Registre como você se sentiu e o que deseja melhorar.</p><label>Como foi seu dia de futebol?<select id="diaryMood"><option>Me senti muito bem</option><option>Foi um dia normal</option><option>Estava cansado</option><option>Precisei descansar</option></select></label><label>O que percebi no treino?<textarea id="diaryNote" placeholder="Ex.: meu domínio melhorou, preciso olhar mais antes de receber..."></textarea></label><button class="btn primary" id="saveDiary" type="button">Salvar no diário</button><div id="diaryEntries"></div></div>
+<div class="card"><h2>Recuperação do atleta 🌿</h2><p class="muted">Escolha uma recuperação leve conforme seu corpo e seu nível de cansaço.</p><div class="grid"><div class="tip"><b>Mobilidade suave</b><p class="small">Movimentos confortáveis de tornozelo, quadril e ombros.</p></div><div class="tip"><b>Caminhada leve</b><p class="small">Ritmo tranquilo, sem transformar em outro treino intenso.</p></div><div class="tip"><b>Descanso</b><p class="small">Sono, alimentação regular e pausa também fazem parte da evolução.</p></div></div><div class="grid"><label>Cansaço de hoje<select id="fatigue"><option value="baixo">Baixo</option><option value="medio">Moderado</option><option value="alto">Alto</option></select></label><label>Como foi seu sono?<select id="sleepQuality"><option value="bom">Dormi bem</option><option value="medio">Sono mais ou menos</option><option value="ruim">Dormi pouco ou mal</option></select></label><label>Como está seu corpo?<select id="bodyStatus"><option value="normal">Sem dor ou desconforto</option><option value="desconforto">Desconforto leve</option><option value="dor">Estou com dor</option></select></label></div><button class="btn secondary" id="recoveryAdvice" type="button">Ver recomendação de recuperação</button><div class="result hidden" id="recoveryResult"></div></div>
 </section>
 <footer>Futebol em Evolução • Os dados ficam salvos apenas neste navegador.</footer>
 </main>
 <script>
+
+const introScreen=document.getElementById('introScreen');
+document.getElementById('enterSite').addEventListener('click',()=>{
+  document.body.classList.add('entered');
+  introScreen.classList.add('leaving');
+  window.setTimeout(()=>introScreen.remove(),650);
+});
 const $=id=>document.getElementById(id);
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}};
 const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelectorAll('nav button[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));
+function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.querySelectorAll('.mobile-dock button').forEach(b=>b.classList.toggle('dock-active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+// Navegação unificada: funciona nos menus, atalhos e botões adicionados dinamicamente.
+function openAppPage(id){
+  const target=document.getElementById(id);
+  if(!target || !target.classList.contains('page')) return;
+  document.querySelectorAll('.page').forEach(section=>section.classList.toggle('active',section===target));
+  document.querySelectorAll('button[data-page]').forEach(button=>{
+    const active=button.dataset.page===id;
+    button.classList.toggle('active',active);
+    button.classList.toggle('dock-active',active && button.closest('.mobile-dock')!==null);
+    if(button.hasAttribute('aria-current')) button.removeAttribute('aria-current');
+    if(active) button.setAttribute('aria-current','page');
+  });
+  target.scrollIntoView({behavior:'auto',block:'start'});
+  window.scrollTo({top:0,behavior:'auto'});
+}
+// Captura o toque/click no documento para evitar que elementos internos bloqueiem a navegação.
+document.addEventListener('click',event=>{
+  const control=event.target.closest('[data-page], [data-go]');
+  if(!control) return;
+  const id=control.dataset.page || control.dataset.go;
+  if(!id) return;
+  event.preventDefault();
+  openAppPage(id);
+},true);
 const exercises={
 'Coordenação':['Marcha com elevação alternada dos joelhos','Passos laterais controlados','Equilíbrio em uma perna perto de apoio estável'],
 'Condução':['Toques curtos com parte interna e externa dos pés','Condução em zigue-zague entre marcas','Mudança de direção mantendo a bola próxima'],
@@ -134,7 +540,7 @@ $('gerar').onclick=()=>{
  html+=`<div class="exercise"><b>Volta à calma — ${cool} min</b><br>Caminhada lenta e mobilidade suave.</div><small>Adapte o ritmo e as pausas. Se sentir dor ou tontura, pare.</small>`;
  $('treinoResult').innerHTML=html;lastWorkout=`${time} min • ${place} • ${ball} • ${chosen} • ${new Date().toLocaleDateString('pt-BR')}`;
 };
-$('saveWorkout').onclick=()=>{if(!lastWorkout){alert('Gere um treino primeiro.');return}let a=read('feWorkouts',[]);a.unshift(lastWorkout);write('feWorkouts',a.slice(0,100));refresh();alert('Treino registrado!')};
+$('saveWorkout').onclick=()=>{if(!lastWorkout){alert('Gere um treino primeiro.');return}let a=read('feWorkouts',[]);a.unshift(lastWorkout);write('feWorkouts',a.slice(0,100));refresh();renderPlayer();alert('Treino registrado! +25 XP')};
 function analyzeMeal(raw,when){
  let s=raw.toLowerCase(),has=(...w)=>w.some(x=>s.includes(x)),groups=[],notes=[];
  let carb=has('arroz','pão','pao','macarrão','macarrao','batata','mandioca','aipim','cuscuz','aveia','milho','tapioca','farinha');
@@ -174,4 +580,335 @@ function refresh(){
 }
 $('clearHistory').onclick=()=>{if(confirm('Apagar os registros de refeições, treinos e rotina deste navegador?')){['feMeals','feWorkouts','feWeek'].forEach(k=>localStorage.removeItem(k));location.reload()}};
 refresh();
+
+// Perfil, XP, missões e biblioteca
+const profileDefault={name:'',position:'Prefiro não definir'};
+let profile=read('feProfile',profileDefault);
+$('playerName').value=profile.name||'';$('playerPosition').value=profile.position||'Prefiro não definir';
+$('saveProfile').onclick=()=>{profile={name:$('playerName').value.trim(),position:$('playerPosition').value};write('feProfile',profile);$('profileSaved').textContent='Perfil salvo neste aparelho.';renderPlayer()};
+const skillNames=['Coordenação','Condução','Drible','Passe e domínio','Finalização','Velocidade e agilidade','Resistência','Inteligência de jogo'];
+const missions=[
+ {id:'tech',title:'Praticar um fundamento',desc:'Faça uma sessão técnica curta, com pausas.'},
+ {id:'brain',title:'Treinar a leitura de jogo',desc:'Observe um lance e identifique duas opções de decisão.'},
+ {id:'recovery',title:'Cuidar da recuperação',desc:'Faça uma pausa, alongamento leve ou atividade tranquila conforme precisar.'}
+];
+function dayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function missionState(){let s=read('feMissions',{});return s[dayKey()]||[]}
+function renderMissions(){
+ let done=missionState();
+ $('dailyMissions').innerHTML=missions.map(m=>`<label class="mission ${done.includes(m.id)?'done':''}"><input type="checkbox" data-mission="${m.id}" ${done.includes(m.id)?'checked':''}><span><b>${m.title}</b><small>${m.desc}</small></span></label>`).join('');
+ $('dailyMissions').querySelectorAll('[data-mission]').forEach(c=>c.onchange=()=>{
+   let all=read('feMissions',{}),arr=all[dayKey()]||[],id=c.dataset.mission;
+   if(c.checked&&!arr.includes(id))arr.push(id);if(!c.checked)arr=arr.filter(x=>x!==id);
+   all[dayKey()]=arr;write('feMissions',all);renderMissions();renderPlayer();
+ });
+ $('missionStatus').textContent=`${done.length} de ${missions.length} missões concluídas hoje. Cada missão concluída vale 10 XP (uma vez por dia).`;
+}
+function xpTotal(){
+ let workouts=read('feWorkouts',[]),missionLog=read('feMissions',{}),missionCount=Object.values(missionLog).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0);
+ return workouts.length*25+missionCount*10;
+}
+function renderPlayer(){
+ let xp=xpTotal(),level=Math.floor(xp/100)+1,within=xp%100;
+ $('playerLevel').textContent=level;$('playerXP').textContent=xp;$('playerSessions').textContent=read('feWorkouts',[]).length;
+ $('xpNext').textContent=`${within}/100 XP para o nível ${level+1}`;$('xpBar').style.width=within+'%';
+ let workouts=read('feWorkouts',[]),counts={};skillNames.forEach(k=>counts[k]=0);
+ workouts.forEach(w=>{let focus=String(w).split(' • ')[3];if(counts[focus]!==undefined)counts[focus]++});
+ $('skillProgress').innerHTML=skillNames.map(k=>`<div class="skillrow"><span>${k}</span><div class="progress"><span style="width:${Math.min(100,counts[k]*20)}%"></span></div><b>${counts[k]}</b></div>`).join('');
+}
+const library={
+'Domínio':['Receba a bola com o pé relaxado e amorteça o contato.','Oriente o primeiro toque para um espaço livre.','Alterne recepções com o pé direito e esquerdo.'],
+'Passe':['Apoie o pé ao lado da bola e direcione o corpo ao alvo.','Use a parte interna do pé para passes curtos.','Ajuste a força à distância do companheiro.'],
+'Condução':['Alterne parte interna e externa do pé.','Mantenha a bola próxima em espaços apertados.','Levante a cabeça entre os toques para observar.'],
+'Drible':['Use uma finta simples de corpo.','Mude de direção depois de deslocar o adversário.','Após a finta, acelere apenas se houver espaço.'],
+'Finalização':['Observe o alvo antes de chutar.','Treine precisão com força controlada em alvo seguro.','Alterne os dois pés sem sacrificar o equilíbrio.'],
+'Proteção de bola':['Coloque o corpo entre o adversário e a bola.','Use base estável e braços sem empurrar.','Procure uma saída simples: passe ou giro com espaço.'],
+'Visão de jogo':['Olhe ao redor antes de receber.','Identifique onde há espaço e quem está livre.','Decida antes da bola chegar, mas adapte se a situação mudar.']
+};
+function renderLibrary(){let f=$('libraryFocus').value;$('libraryResult').innerHTML='<b>'+f+'</b><ol class="list">'+library[f].map(x=>'<li>'+x+'</li>').join('')+'</ol>'}
+$('libraryFocus').onchange=renderLibrary;renderLibrary();renderMissions();renderPlayer();
+
+
+document.querySelectorAll('.feature-card[role="button"]').forEach(card=>{
+ card.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();card.click();}
+ });
+});
+
+// CAMADA EXTRA — treinador inteligente, diário, conquistas e central do jogador.
+const safeText = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let activeGeneratedWorkout = null;
+
+const oldProfile = read('feProfile', profileDefault);
+if($('dominantFoot')) $('dominantFoot').value=oldProfile.dominantFoot||'Direito';
+const originalSaveProfile=$('saveProfile').onclick;
+$('saveProfile').onclick=()=>{
+  const updated={name:$('playerName').value.trim(),position:$('playerPosition').value,dominantFoot:$('dominantFoot').value};
+  write('feProfile',updated);profile=updated;
+  $('profileSaved').textContent='Perfil salvo neste aparelho.';renderPlayer();renderCentral();
+};
+
+const extraExercises = {
+  'Pé fraco':['Faça passes curtos e controlados com o pé menos usado','Conduza em linha reta usando toques leves com o pé menos usado','Domine a bola e devolva para um alvo com o pé menos usado','Alterne recepção e passe com o pé menos usado'],
+  'Recuperação e mobilidade':['Caminhada confortável e respiração tranquila','Mobilidade suave de tornozelos e quadris','Equilíbrio leve perto de um apoio estável','Movimentos articulares lentos sem forçar amplitude']
+};
+const positionFocus = {
+ 'Atacante':'Inclua domínio orientado, finalização com precisão e movimentação para receber.',
+ 'Meio-campo':'Priorize escaneamento antes de receber, passe orientado e mudança de direção.',
+ 'Volante':'Trabalhe passe seguro, proteção de bola e leitura de espaços.',
+ 'Lateral':'Combine condução, deslocamentos laterais controlados e passe em movimento.',
+ 'Zagueiro':'Priorize posicionamento, passe seguro, domínio orientado e equilíbrio.',
+ 'Goleiro':'Adapte a sessão para coordenação, deslocamento, equilíbrio e reação sem mergulhos em superfícies duras.',
+ 'Prefiro não definir':'Varie fundamentos técnicos, coordenação e inteligência de jogo.'
+};
+const focusHints = {
+ 'Coordenação':'Mantenha movimentos controlados e postura estável.',
+ 'Condução':'Use toques curtos e levante a cabeça entre eles.',
+ 'Drible':'Execute a finta com controle e acelere apenas quando houver espaço.',
+ 'Passe e domínio':'Priorize precisão, orientação corporal e os dois pés.',
+ 'Finalização':'Use alvo seguro, força controlada e boa técnica.',
+ 'Velocidade e agilidade':'Faça esforços curtos com recuperação completa; pare se perder a técnica.',
+ 'Resistência':'Mantenha ritmo confortável e consiga falar durante a atividade.',
+ 'Inteligência de jogo':'Observe antes de agir e explique em voz alta as opções possíveis.',
+ 'Pé fraco':'Qualidade e controle são mais importantes que velocidade.',
+ 'Recuperação e mobilidade':'Tudo deve ser leve, confortável e sem dor.'
+};
+const oldGenerate=$('gerar').onclick;
+$('gerar').onclick=()=>{
+  const place=$('local').value, ball=$('bola').value, time=+$('tempo').value, level=$('nivel').value;
+  let focus=$('foco').value, goal=$('trainingGoal')?.value||'Equilibrado', mode=$('trainingMode')?.value||'personalizado';
+  const prof=read('feProfile',profileDefault);
+  if(mode==='messi') focus='Drible';
+  if(goal==='Melhorar meu pé fraco') focus='Pé fraco';
+  if(goal==='Explosão e velocidade') focus='Velocidade e agilidade';
+  if(goal==='Controle e drible') focus='Drible';
+  if(goal==='Leitura de jogo') focus='Inteligência de jogo';
+  if(goal==='Recuperação leve') focus='Recuperação e mobilidade';
+  if(focus==='Aleatório') focus=shuffle(Object.keys(exercises))[0];
+  if(ball==='Sem bola'&&['Condução','Drible','Passe e domínio','Finalização','Pé fraco'].includes(focus)) focus='Coordenação';
+  let source=extraExercises[focus] || exercises[focus] || noBall[place];
+  if(ball==='Sem bola' && !extraExercises[focus]) source=noBall[place];
+  let warm=mode==='rapido'?2:Math.max(4,Math.round(time*.15));
+  let cool=mode==='rapido'?2:Math.max(3,Math.round(time*.1));
+  let main=Math.max(5,time-warm-cool);
+  let count=mode==='completo'?Math.min(5,Math.max(3,Math.floor(main/5))):Math.min(4,Math.max(2,Math.floor(main/6)));
+  let items=shuffle(source).slice(0,Math.min(count,source.length));
+  let sets=level==='Iniciante'?2:level==='Intermediário'?3:3;
+  let work=level==='Iniciante'?25:level==='Intermediário'?35:40;
+  if(focus==='Recuperação e mobilidade'){sets=1;work=45;}
+  const weak=prof.dominantFoot==='Direito'?'esquerdo':prof.dominantFoot==='Esquerdo'?'direito':'ambos';
+  const focusHint=focusHints[focus]||'Priorize a execução correta e faça pausas.';
+  let html=`<span class="pill">${time} minutos</span> <span class="pill">${safeText(place)} • ${safeText(ball)}</span> <span class="pill">${safeText(level)}</span>
+  <h3 style="margin-top:12px">Plano: ${safeText(focus)}</h3>
+  <p class="muted">${safeText(positionFocus[prof.position]||positionFocus['Prefiro não definir'])}</p>
+  <div class="exercise"><b>1. Aquecimento — ${warm} min</b><br>Comece com caminhada ou marcha leve e mobilidade dinâmica confortável. Aumente o ritmo gradualmente.</div>`;
+  items.forEach((item,i)=>{
+    const reps=focus==='Inteligência de jogo'?'3 situações observadas':`${sets} séries de ${work} segundos`;
+    const detail=(focus==='Pé fraco'?`Use principalmente o pé ${weak}. `:'')+focusHint;
+    html+=`<div class="exercise"><b>${i+2}. ${safeText(item)}</b><br>${reps}.<br><small>Descanso: 40–60 segundos, ou mais se precisar recuperar a técnica.</small><br><small><b>Objetivo:</b> ${safeText(detail)}</small><br><small><b>Atenção:</b> evite pressa, movimentos descontrolados e dor.</small></div>`;
+  });
+  html+=`<div class="exercise"><b>Finalização — ${cool} min</b><br>Caminhe devagar e faça movimentos leves para voltar à calma.</div>
+  <p class="hint">Sugestão adaptável, não uma avaliação profissional. Em dias de pelada ou cansaço, reduza a carga ou escolha descanso. Não faça tiros máximos sem preparação e supervisão.</p>`;
+  $('treinoResult').innerHTML=html;
+  activeGeneratedWorkout={focus,place,ball,time,level,goal,mode,date:new Date().toLocaleDateString('pt-BR'),position:prof.position};
+  lastWorkout=`${time} min • ${place} • ${ball} • ${focus} • ${new Date().toLocaleDateString('pt-BR')}`;
+};
+
+const originalSaveWorkout=$('saveWorkout').onclick;
+$('saveWorkout').onclick=()=>{
+ if(!activeGeneratedWorkout){alert('Gere um treino primeiro.');return;}
+ const list=read('feWorkoutDetails',[]);list.unshift({...activeGeneratedWorkout,completedAt:new Date().toLocaleString('pt-BR')});write('feWorkoutDetails',list.slice(0,150));
+ const simple=read('feWorkouts',[]);simple.unshift(lastWorkout);write('feWorkouts',simple.slice(0,150));
+ refresh();renderPlayer();renderCentral();renderAchievements();renderPerformance();
+ alert('Treino registrado no seu histórico!');
+};
+
+function renderCentral(){
+ if(!$('centralLevel'))return;
+ const sessions=read('feWorkouts',[]),xp=xpTotal(),activeDays=new Set(sessions.map(x=>String(x).split(' • ').pop())).size;
+ $('centralLevel').textContent=Math.floor(xp/100)+1;
+ $('centralSessions').textContent=sessions.length;
+ $('centralStreak').textContent=activeDays;
+ const pos=read('feProfile',profileDefault).position||'Prefiro não definir';
+ const detail=read('feWorkoutDetails',[]),freq={};detail.forEach(x=>freq[x.focus]=(freq[x.focus]||0)+1);const candidates=['Domínio','Passe e domínio','Condução','Drible','Finalização','Velocidade e agilidade','Inteligência de jogo','Pé fraco'];const least=candidates.sort((a,b)=>(freq[a]||0)-(freq[b]||0))[0];$('centralAdvice').textContent=(positionFocus[pos]||positionFocus['Prefiro não definir'])+' Próximo foco sugerido: '+least+'. A sugestão considera os registros disponíveis, não mede sua habilidade.';
+}
+function renderAchievements(){
+ if(!$('achievements'))return;
+ const n=read('feWorkouts',[]).length, missionsDone=Object.values(read('feMissions',{})).reduce((a,b)=>a+(Array.isArray(b)?b.length:0),0);
+ const items=[
+  ['⚽','Primeiro passo','Registre seu primeiro treino',n>=1],
+  ['🔥','Constância','Registre 5 treinos',n>=5],
+  ['🏅','Compromisso','Registre 10 treinos',n>=10],
+  ['🧠','Cabeça de jogo','Conclua 3 missões',missionsDone>=3],
+  ['🌟','Em evolução','Registre 20 treinos',n>=20]
+ ];
+ $('achievements').innerHTML=items.map(a=>`<div class="achievement ${a[3]?'':'locked'}"><span class="medal">${a[0]}</span><div><b>${a[1]}</b><div class="small">${a[2]} • ${a[3]?'Conquistada':'Ainda não conquistada'}</div></div></div>`).join('');
+}
+function renderPerformance(){
+ if(!$('performanceStats'))return;
+ const sessions=read('feWorkouts',[]), details=read('feWorkoutDetails',[]);
+ const mins=details.reduce((a,b)=>a+(Number(b.time)||0),0);
+ const focusCounts={};details.forEach(x=>focusCounts[x.focus]=(focusCounts[x.focus]||0)+1);
+ const top=Object.entries(focusCounts).sort((a,b)=>b[1]-a[1])[0];
+ $('performanceStats').innerHTML=`<div class="stat"><b>${sessions.length}</b><span class="small">treinos salvos</span></div><div class="stat"><b>${mins}</b><span class="small">minutos registrados</span></div><div class="stat"><b>${Object.keys(focusCounts).length}</b><span class="small">focos praticados</span></div><div class="stat"><b>${top?safeText(top[0]):'—'}</b><span class="small">foco mais treinado</span></div>`;
+}
+$('saveDiary').onclick=()=>{
+ const note=$('diaryNote').value.trim();if(!note){alert('Escreva uma observação antes de salvar.');return;}
+ const entries=read('feDiary',[]);entries.unshift({mood:$('diaryMood').value,note,date:new Date().toLocaleString('pt-BR')});write('feDiary',entries.slice(0,100));$('diaryNote').value='';renderDiary();
+};
+function renderDiary(){
+ if(!$('diaryEntries'))return;
+ $('diaryEntries').innerHTML=read('feDiary',[]).slice(0,10).map(x=>`<div class="diary-entry"><b>${safeText(x.mood)}</b><p>${safeText(x.note)}</p><small>${safeText(x.date)}</small></div>`).join('')||'<p class="small">Seu diário ainda está vazio.</p>';
+}
+$('recoveryAdvice').onclick=()=>{
+ const f=$('fatigue').value,sleep=$('sleepQuality').value,body=$('bodyStatus').value,box=$('recoveryResult');box.classList.remove('hidden');
+ if(body==='dor'){box.innerHTML='<b>Não treine com dor.</b><p>Interrompa a atividade e conte a um responsável. Se a dor for forte, persistente ou limitar movimentos, procure avaliação de um profissional de saúde.</p>';return;}
+ if(f==='alto'||sleep==='ruim'||body==='desconforto'){box.innerHTML='<b>Hoje, priorize recuperação.</b><p>Evite treino intenso. Escolha descanso ou mobilidade muito confortável apenas se não aumentar o desconforto. Converse com um responsável se o mal-estar persistir.</p>';return;}
+ box.innerHTML=(f==='medio'||sleep==='medio'?'<b>Faça recuperação leve.</b><p>Prefira caminhada tranquila ou mobilidade suave, com pausas.</p>':'<b>Recuperação tranquila.</b><p>Você pode fazer mobilidade leve ou descansar.')+'</p><p>Mantenha alimentação variada, hidratação e sono adequado. Descanso também faz parte do treino.</p>';
+};
+function refreshExtras(){renderCentral();renderAchievements();renderPerformance();renderDiary();}
+refreshExtras();
+
+let generatedWeeklyPlan=[];
+$('makeWeeklyPlan').onclick=()=>{
+ const pos=read('feProfile',profileDefault).position||'Prefiro não definir';
+ const sessions=Number($('weeklyDays').value),duration=Number($('weeklyDuration').value),place=$('weeklyPlace').value,ball=$('weeklyBall').value,priority=$('weeklyFocus').value;
+ const skillMap={
+  'Equilibrar todos os fundamentos':['Domínio e passe','Condução e coordenação','Drible e pé menos utilizado','Inteligência tática'],
+  'Drible e controle':['Condução curta e domínio','Mudanças de direção e drible','Proteção de bola e pé menos utilizado'],
+  'Passe e domínio':['Domínio orientado','Passe e movimentação','Recepção e passe com os dois pés'],
+  'Finalização':['Técnica de finalização sem excesso de repetições','Domínio antes da finalização','Posicionamento e escolha do momento de finalizar'],
+  'Velocidade e coordenação':['Coordenação e equilíbrio','Acelerações curtas com recuperação completa','Agilidade e mudança de direção'],
+  'Inteligência tática':['Escaneamento antes de receber','Escolha entre passe, condução e proteção','Posicionamento específico: '+(positionFocus[pos]||positionFocus['Prefiro não definir'])]
+ };
+ const selected=skillMap[priority]||skillMap['Equilibrar todos os fundamentos'];
+ const days=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+ const trainingDays=sessions===2?[0,3]:sessions===3?[0,2,4]:[0,1,3,5];
+ const recoveryDays=[1,3,5,6].filter(d=>!trainingDays.includes(d));
+ generatedWeeklyPlan=days.map((day,i)=>{
+  let title,detail;
+  if(trainingDays.includes(i)){
+   const index=trainingDays.indexOf(i)%selected.length;title=selected[index];
+   detail=`${duration} min • ${place} • ${ball}. Faça aquecimento leve, pratique com qualidade e termine com volta à calma.`;
+  } else if(i===5 && sessions<=3){title='Jogo recreativo ou pelada (opcional)';detail='Conte como atividade da semana; se já jogou ou estiver cansado, escolha descanso.';}
+  else {title='Recuperação ou descanso';detail='Mobilidade confortável ou descanso completo. Sem treino intenso.';}
+  return {day,title,detail};
+ });
+ $('weeklyPlanResult').innerHTML=generatedWeeklyPlan.map(x=>`<div class="exercise"><b>${x.day} — ${x.title}</b><br><small>${x.detail}</small></div>`).join('')+`<p class="hint">Prioridade: ${safeText(priority)}. A semana considera ${sessions} sessões extras. Se houver treino de equipe, jogo, dor ou cansaço acumulado, ajuste ou retire uma sessão.</p>`;
+};
+$('saveGeneratedWeek').onclick=()=>{
+ if(!generatedWeeklyPlan.length){alert('Gere uma rotina antes de salvar.');return;}
+ const record={createdAt:new Date().toLocaleString('pt-BR'),plan:generatedWeeklyPlan,note:'Rotina gerada pelo planejador semanal'};
+ write('feGeneratedWeeks',[record,...read('feGeneratedWeeks',[])].slice(0,20));
+ $('week').innerHTML=generatedWeeklyPlan.map(x=>`<div class="exercise"><b>${x.day} — ${safeText(x.title)}</b><br><small>${safeText(x.detail)}</small></div>`).join('');
+ $('weekSaved').textContent='Rotina gerada salva neste aparelho.';
+};
+
+$('buildStyle').onclick=()=>{
+ const style=$('styleType').value,goal=$('styleGoal').value,place=$('stylePlace').value,ball=$('styleBall').value;
+ const styleNames={criativo:'Criativo e habilidoso',veloz:'Rápido e vertical',organizador:'Organizador de jogo',finalizador:'Atacante e finalizador',marcador:'Defensivo e intenso',completo:'Completo e equilibrado'};
+ const drills={
+  'Drible e mudança de direção':['Conduza em zigue-zague entre 3–4 objetos seguros, mantendo a bola próxima.','Alterne mudanças de direção para os dois lados, sem acelerar além do controle.'],
+  'Visão de jogo e passe':['Antes de cada passe, olhe rapidamente para os lados e escolha um alvo.','Após passar, dê alguns passos para criar uma nova linha de passe.'],
+  'Condução em velocidade':['Alterne condução controlada e aceleração curta em espaço livre.','Levante a cabeça durante a condução e mantenha distância segura da bola.'],
+  'Finalização e posicionamento':['Observe o espaço antes de finalizar; priorize precisão e técnica.','Treine deslocamento curto para encontrar uma linha de finalização.'],
+  'Marcação e antecipação':['Mantenha posição equilibrada e acompanhe o movimento do adversário imaginário.','Treine deslocamentos laterais curtos, sem cruzar os pés em excesso.'],
+  'Domínio orientado com os dois pés':['Amorteça a bola e direcione para um lado, alternando os pés.','Antes do domínio, olhe para o espaço onde pretende jogar.']
+ };
+ let tasks=drills[goal]||[];
+ if(ball==='Sem bola')tasks=['Faça deslocamentos curtos e imagine a bola e as opções de passe.','Treine equilíbrio, orientação corporal e olhar ao redor antes de mudar de direção.'];
+ if(place==='Quintal ou espaço pequeno')tasks=tasks.map(x=>x+' Faça em espaço curto e sem obstáculos perigosos.');
+ $('styleResult').innerHTML=`<b>Perfil experimental: ${styleNames[style]}</b><p>Seu foco atual: ${safeText(goal)}.</p><ol class="list">${tasks.map(x=>`<li>${safeText(x)}</li>`).join('')}</ol><p class="small">Experimente por 10–15 minutos, com pausas. Este perfil é uma proposta de treino, não um rótulo fixo do seu futebol.</p>`;
+};
+
+$('saveChallenge').onclick=()=>{
+ const challenge=$('weeklyChallenge').value;write('feWeeklyChallenge',{challenge,savedAt:new Date().toLocaleDateString('pt-BR')});$('challengeSaved').textContent='Meta salva: '+challenge;
+};
+$('analyzeTactic').onclick=()=>{
+ const scenario=$('tacticalScenario').value,choice=$('tacticalChoice').value;
+ const feedback={
+  receber:'Ao receber de costas e pressionado, escanear antes, proteger e usar apoio curto costuma ser uma opção segura. Se houver espaço, gire; não force o drible.',
+  espaco:'Com espaço à frente, conduzir pode atrair o adversário; levante a cabeça para perceber passe e companheiros antes de decidir.',
+  pressao:'Perto da própria área, priorize segurança, linhas de passe simples e apoio. Evite conduzir para zonas congestionadas.',
+  superioridade:'Em vantagem numérica, atrair o defensor e soltar a bola no momento certo pode criar a melhor oportunidade.',
+  perda:'Após perder a bola, reaja rápido, mas considere cobertura, distância e segurança antes de pressionar sozinho.'
+ };
+ $('tacticalResult').innerHTML=`<b>Leitura da situação</b><p>${feedback[scenario]}</p><p><b>Sua escolha:</b> ${safeText(choice)}.</p><p class="small">Não existe resposta automática para todo lance. A melhor decisão depende do espaço, dos companheiros, dos adversários e do contexto do jogo.</p>`;
+};
+
+
+// TREINADOR INTELIGENTE — orientação adaptada ao perfil, histórico e prontidão do dia.
+let coachRecommendation = null;
+$('askCoach').onclick = () => {
+  const energy=$('coachEnergy').value, goal=$('coachGoal').value, place=$('coachPlace').value;
+  const ball=$('coachBall').value, time=Number($('coachTime').value);
+  const prof=read('feProfile',profileDefault), history=read('feWorkoutDetails',[]);
+  const recent=history.slice(0,5), fatigueCount=recent.filter(x=>x.goal==='Recuperação leve'||x.focus==='Recuperação e mobilidade').length;
+  const counts={}; history.forEach(x=>{counts[x.focus]=(counts[x.focus]||0)+1;});
+  const leastPracticed=['Drible','Passe e domínio','Condução','Inteligência de jogo','Pé fraco','Finalização'].sort((a,b)=>(counts[a]||0)-(counts[b]||0))[0];
+  let focus=goal==='equilibrado'?leastPracticed:goal;
+  let advice='', intensity='moderada';
+  if(energy==='alto'){
+    focus='Recuperação e mobilidade'; intensity='leve';
+    advice='Hoje a prioridade é recuperar. Não faça treino intenso. Se o cansaço vier acompanhado de dor ou mal-estar, descanse e converse com um responsável.';
+  } else if(energy==='medio') {
+    intensity='leve';
+    advice='Como você está um pouco cansado, faça uma sessão curta e controlada. Diminua o ritmo e encerre se a técnica começar a piorar.';
+    if(time>20) $('coachTime').value='20';
+  } else {
+    advice='Você relatou estar disposto. Faça uma sessão técnica com qualidade, pausas e controle; não precisa treinar no máximo para evoluir.';
+  }
+  if(goal==='equilibrado' && energy!=='alto') advice+=' Pelo seu histórico, o fundamento menos registrado é '+focus+'. Isso indica uma oportunidade de variar, não uma fraqueza.';
+  const posAdvice=positionFocus[prof.position]||positionFocus['Prefiro não definir'];
+  if(energy!=='alto') advice+=' Para sua posição ('+(prof.position||'não definida')+'), lembre-se: '+posAdvice;
+  if(recent.length>=3 && fatigueCount>=2 && energy!=='alto') advice+=' Seus registros recentes incluem várias sessões leves; mantenha a progressão gradual e respeite como o corpo responde.';
+  const ballAdjusted=ball==='Sem bola' && ['Drible','Passe e domínio','Condução','Pé fraco','Finalização'].includes(focus);
+  if(ballAdjusted && energy!=='alto') advice+=' Como está sem bola, vou adaptar a sessão para coordenação e movimentação sem bola.';
+  coachRecommendation={focus:energy==='alto'?'Recuperação e mobilidade':ballAdjusted?'Coordenação':focus,place,ball,time:energy==='medio'?Math.min(time,20):time,level:'Intermediário',energy};
+  $('coachAnswer').innerHTML='<h3>Minha orientação para hoje</h3><p>'+safeText(advice)+'</p><div class="exercise"><b>Foco recomendado: '+safeText(coachRecommendation.focus)+'</b><br><small>Duração sugerida: '+coachRecommendation.time+' minutos • '+safeText(place)+' • '+safeText(ball)+'</small></div><p class="small">Treinos registrados analisados: '+history.length+'. Sugestão baseada apenas nos dados salvos neste aparelho.</p>';
+  $('coachApply').classList.remove('hidden');
+};
+$('coachApply').onclick=()=>{
+  if(!coachRecommendation)return;
+  $('local').value=coachRecommendation.place;$('bola').value=coachRecommendation.ball;
+  $('tempo').value=String(coachRecommendation.time);$('nivel').value=coachRecommendation.level;
+  $('foco').value=coachRecommendation.focus;
+  $('trainingGoal').value=coachRecommendation.focus==='Recuperação e mobilidade'?'Recuperação leve':coachRecommendation.focus==='Drible'?'Controle e drible':coachRecommendation.focus==='Inteligência de jogo'?'Leitura de jogo':coachRecommendation.focus==='Velocidade e agilidade'?'Explosão e velocidade':coachRecommendation.focus==='Pé fraco'?'Melhorar meu pé fraco':'Equilibrado';
+  $('trainingMode').value='personalizado';$('gerar').click();
+  $('treinoResult').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+
+// Academia de habilidades: sequências educativas por fundamento e nível.
+const academyLibrary={
+ 'Domínio':['Toques leves para amortecer a bola','Receber e direcionar o primeiro toque para um espaço livre','Alternar recepções com os dois pés'],
+ 'Passe':['Passes curtos mirando um alvo amplo','Receber, ajeitar e devolver com controle','Alternar passes com o pé direito e esquerdo'],
+ 'Condução':['Condução em linha reta com toques próximos','Zigue-zague entre marcas bem espaçadas','Levantar a cabeça entre os toques para observar'],
+ 'Drible':['Finta simples de corpo sem adversário','Mudança de direção entre duas marcas','Conduzir após a finta somente quando houver espaço'],
+ 'Visão de jogo':['Olhar ao redor antes de receber','Identificar um companheiro e um espaço livre','Escolher entre passe, condução ou proteção em uma situação imaginada'],
+ 'Finalização':['Domínio orientado antes do chute','Chutes controlados em direção a um alvo seguro','Alternar os pés priorizando equilíbrio e precisão'],
+ 'Proteção de bola':['Manter o corpo entre a bola e um obstáculo imaginário','Girar com controle em espaço livre','Encontrar uma saída com passe curto'],
+ 'Coordenação':['Passos laterais controlados','Equilíbrio perto de um apoio estável','Movimentos coordenados em ritmo confortável']
+};
+$('academyGenerate').onclick=()=>{
+ const skill=$('academySkill').value,level=$('academyLevel').value,place=$('academyPlace').value;
+ const items=academyLibrary[skill]||academyLibrary['Domínio'];
+ const levelNote=level==='Iniciante'?'Faça cada movimento devagar e aprenda a técnica.':level==='Intermediário'?'Combine os movimentos mantendo o controle.':'Aumente a variedade das decisões, sem sacrificar a técnica.';
+ $('academyResult').innerHTML='<h3>'+safeText(skill)+' • '+safeText(level)+'</h3><p class="muted">Local: '+safeText(place)+'. '+levelNote+'</p>'+items.map((x,i)=>'<div class="academy-step"><b>Etapa '+(i+1)+'</b><p>'+safeText(x)+'</p></div>').join('')+'<p class="small">Adapte a sequência ao espaço disponível, faça pausas e pratique com segurança.</p>';
+};
+const positionGuide={
+ 'Atacante':{role:'Criar opções perto do gol, atacar espaços, combinar com companheiros e finalizar quando houver oportunidade.',focus:'Movimentação sem bola, domínio orientado, finalização e escolha do momento de passar.',observe:'Antes de receber, veja a posição dos defensores e do goleiro. Nem toda jogada precisa terminar em chute.'},
+ 'Meio-campo':{role:'Conectar defesa e ataque, oferecer linhas de passe e ajudar a equipe a manter a posse.',focus:'Visão de jogo, passe, domínio orientado e posicionamento para receber.',observe:'Olhe ao redor antes de a bola chegar e procure a opção mais segura e útil para a equipe.'},
+ 'Volante':{role:'Proteger a região central, dar apoio aos defensores e iniciar jogadas com passes seguros.',focus:'Antecipação, posicionamento, passe curto e leitura do espaço.',observe:'Observe adversários e companheiros antes de escolher entre interceptar, proteger espaço ou iniciar a saída.'},
+ 'Lateral':{role:'Ajudar na defesa pelos lados e oferecer apoio ao ataque quando houver cobertura.',focus:'Posicionamento, passe, condução e comunicação com quem joga pelo lado.',observe:'Antes de avançar, confira se existe cobertura e se o espaço nas costas está protegido.'},
+ 'Zagueiro':{role:'Proteger a área central, acompanhar movimentações e organizar a linha defensiva.',focus:'Antecipação, orientação corporal, comunicação e passe para iniciar a jogada.',observe:'Priorize proteger o espaço e orientar a linha; evite sair da posição sem cobertura.'},
+ 'Goleiro':{role:'Proteger o gol, orientar a defesa e ajudar a equipe na saída de bola.',focus:'Posicionamento, atenção, comunicação e reposição com as mãos ou os pés.',observe:'Acompanhe a bola e os jogadores ao mesmo tempo e mantenha comunicação clara com a defesa.'}
+};
+$('positionExplore').onclick=()=>{
+ const pos=$('positionSimulator').value,g=positionGuide[pos];
+ $('positionResult').innerHTML='<span class="pill">'+safeText(pos)+'</span><h3>Responsabilidade principal</h3><p>'+safeText(g.role)+'</p><h3>Fundamentos para desenvolver</h3><p>'+safeText(g.focus)+'</p><h3>O que observar no jogo</h3><p>'+safeText(g.observe)+'</p>';
+};
+
+
+
 </script></body></html>
