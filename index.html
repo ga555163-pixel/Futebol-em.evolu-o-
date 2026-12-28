@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173c2a">
+<title>Futebol em Evolução</title>
+<style>
+:root{--bg:#f2f6f1;--card:#fff;--ink:#17251b;--muted:#68766c;--green:#24583a;--green2:#39734a;--line:#dce5dc;--soft:#eaf2e9;--gold:#e7c56a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+main{max-width:1000px;margin:auto;padding:16px}.hero{background:linear-gradient(130deg,#153724,#39734a);color:white;border-radius:22px;padding:25px;margin:5px 0 16px;position:relative;overflow:hidden}.hero:after{content:"⚽";position:absolute;right:20px;bottom:-25px;font-size:110px;opacity:.12}.hero small{letter-spacing:2px;font-weight:750;opacity:.8}.hero h1{font-size:clamp(27px,6vw,43px);line-height:1.1;margin:9px 0}.hero p{max-width:560px;margin:0;opacity:.9}
+nav{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;margin-bottom:8px}nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;padding:10px 13px;font-weight:700}nav button.active,.primary{background:var(--green);color:white;border-color:var(--green)}
+.page{display:none}.page.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #183b2a08}.card h2{font-size:21px;margin:0 0 5px}.muted,.hint{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:5px 13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--soft);border-radius:12px;padding:12px}.stat b{display:block;font-size:23px;color:var(--green)}label{display:block;font-size:13px;font-weight:700;margin:11px 0}select,input,textarea{width:100%;display:block;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:var(--ink);margin-top:5px}textarea{min-height:95px;resize:vertical}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:750}.primary{width:100%;margin-top:10px}.secondary{background:var(--soft);color:var(--green)}.danger{background:#f7e9e7;color:#8c352b}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.result{background:var(--soft);border-radius:12px;padding:14px;margin-top:13px}.exercise{border-left:4px solid #6b9c72;background:#f5f8f4;padding:11px 13px;margin:9px 0;border-radius:7px}.pill{display:inline-block;border-radius:30px;background:var(--soft);padding:4px 9px;font-size:11px;font-weight:750;color:var(--green)}.list{padding-left:20px}.list li{margin:5px 0}.tip{border:1px solid var(--line);border-radius:12px;padding:13px;margin:9px 0}.hidden{display:none!important}.checkline{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.checkline input{width:auto;margin:4px 0}.progress{height:9px;background:#e4eae4;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:#4c8a59;width:0}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:520px){main{padding:11px}.hero{padding:21px}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:19px}}
+@media print{nav,.hero:after,button{display:none!important}body{background:white}.page{display:none!important}.page.active{display:block!important}.card{box-shadow:none;break-inside:avoid}}
+
+/* VISUAL NOVO: tema esportivo, cores vibrantes e microanimações */
+:root{--bg:#080f1b;--card:#111d2d;--ink:#f2f6ff;--muted:#a8b5c8;--green:#a5f044;--green2:#58d68d;--line:#26384d;--soft:#1b2b3e;--gold:#ffd166}
+body{background:radial-gradient(ellipse at 10% 0%,#173b39 0,transparent 35%),radial-gradient(ellipse at 100% 20%,#202d59 0,transparent 32%),#080f1b;color:var(--ink);background-attachment:fixed}
+main{max-width:1080px;padding:20px}
+.hero{background:linear-gradient(115deg,#102a32 0%,#145b49 52%,#315b25 100%);border:1px solid #6cda8b55;border-radius:26px;padding:clamp(25px,5vw,42px);box-shadow:0 18px 55px #0006;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:-60% auto auto -10%;width:320px;height:320px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05;animation:orbit 18s linear infinite;z-index:-1}
+.hero:after{right:5%;bottom:-35px;font-size:clamp(100px,18vw,170px);filter:drop-shadow(0 8px 18px #0005);animation:floatBall 4s ease-in-out infinite}
+.hero small{color:#c9ff9e;letter-spacing:3px}.hero h1{font-weight:900;letter-spacing:-1.5px;text-shadow:0 4px 20px #0004}.hero p{color:#e1f5e7}
+nav{gap:9px;padding:8px 2px 15px;scrollbar-width:thin}
+nav button{background:#111d2d;color:#dce8f8;border:1px solid #31465d;border-radius:14px;padding:11px 16px;transition:transform .2s,border-color .2s,background .2s;box-shadow:0 5px 15px #0002}
+nav button:hover{transform:translateY(-3px);border-color:var(--green)}nav button.active,.primary{background:linear-gradient(110deg,#a5f044,#55d68a);color:#102018;border:0;box-shadow:0 7px 22px #7ce66a33}
+.card{background:linear-gradient(145deg,#142236,#101b2a);border:1px solid #2c4058;border-radius:20px;padding:20px;box-shadow:0 12px 30px #0003;transition:transform .22s,border-color .22s,box-shadow .22s;animation:rise .5s both}
+.card:hover{transform:translateY(-3px);border-color:#6cbf80;box-shadow:0 16px 34px #0004}
+.card h2,.card h3{color:#f4f8ff}.muted,.hint,.small{color:#a8b5c8}
+.stat{background:linear-gradient(135deg,#1d3545,#1d3b34);border:1px solid #345b50}.stat b{color:#b4f56b}
+select,input,textarea{background:#0b1522;color:#f2f6ff;border:1px solid #344a63;border-radius:12px;outline:none;transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus,textarea:focus{border-color:#a5f044;box-shadow:0 0 0 3px #a5f04422}
+label{color:#dce8f8}.btn{transition:transform .18s,filter .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:active{transform:scale(.98)}
+.secondary{background:#20364a;color:#c8f69b;border:1px solid #3a5b57}.danger{background:#492c35;color:#ffb9b9}
+.result{background:linear-gradient(135deg,#1b3540,#1d332e);border:1px solid #3c6554;color:#edf9ee}
+.exercise{background:#192b3a;border-left:4px solid #a5f044;border-radius:10px;color:#eaf3fb}.pill{background:#294333;color:#caff9e}
+.tip{background:#142438;border-color:#2e435b;border-radius:14px;transition:transform .2s,border-color .2s}.tip:hover{transform:translateY(-2px);border-color:#85d77a}
+.progress{background:#26384d}.progress span{background:linear-gradient(90deg,#a5f044,#45d49a);box-shadow:0 0 12px #a5f04488}
+.checkline{border-color:#2a3b50}.checkline input{accent-color:#a5f044}
+footer{color:#8193aa}
+.page.active{animation:pageIn .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatBall{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:520px){main{padding:12px}.hero{border-radius:21px}.card{padding:16px}.hero:after{right:-8px;opacity:.7}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style></head>
+<body><main>
+<header class="hero"><small>SEU ESPAÇO DE TREINAMENTO</small><h1>Futebol em Evolução ⚽</h1><p>Organize seus treinos, cuide da alimentação e acompanhe seus hábitos de evolução.</p></header>
+<nav>
+<button class="active" data-page="inicio">Início</button><button data-page="treinos">⚽ Treinos</button><button data-page="prato">🥗 Meu Prato</button><button data-page="rotina">📅 Rotina</button><button data-page="dicas">🧠 Dicas</button><button data-page="historico">📊 Progresso</button>
+</nav>
+
+<section class="page active" id="inicio">
+ <div class="card"><h2>Seu painel</h2><p class="muted">Um resumo do que você já registrou neste aparelho.</p>
+ <div class="stats"><div class="stat"><b id="countMeals">0</b><span class="small">refeições analisadas</span></div><div class="stat"><b id="countWorkouts">0</b><span class="small">treinos registrados</span></div><div class="stat"><b id="countDays">0</b><span class="small">dias com registros</span></div></div></div>
+ <div class="card"><h2>Comece por aqui</h2><div class="tip"><b>⚽ Monte um treino</b><p class="muted">Escolha local, duração, nível e se tem bola.</p><button class="btn secondary" data-go="treinos">Abrir gerador</button></div><div class="tip"><b>🥗 Avalie sua refeição</b><p class="muted">Escreva o que pretende comer e veja ideias para equilibrar.</p><button class="btn secondary" data-go="prato">Abrir Meu Prato</button></div><div class="tip"><b>📅 Organize a semana</b><p class="muted">Marque os dias em que treinou e registre observações.</p><button class="btn secondary" data-go="rotina">Ver rotina</button></div></div>
+ <div class="card"><h2>Lembrete do jogador</h2><p>Melhorar no futebol depende de prática consistente, descanso, alimentação variada e paciência. Não precisa fazer treino pesado todos os dias.</p></div>
+</section>
+
+<section class="page" id="treinos">
+ <div class="card"><h2>Gerador de treinos</h2><p class="muted">Monte uma sessão compatível com seu espaço e equipamento.</p>
+ <div class="grid">
+ <label>Local<select id="local"><option>Casa</option><option>Campo</option><option>Areia</option></select></label>
+ <label>Equipamento<select id="bola"><option>Sem bola</option><option>Com bola</option></select></label>
+ <label>Duração<select id="tempo"><option>15</option><option selected>20</option><option>30</option><option>45</option><option>60</option></select></label>
+ <label>Nível<select id="nivel"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></label>
+ <label>Foco<select id="foco"><option>Aleatório</option><option>Coordenação</option><option>Condução</option><option>Drible</option><option>Passe e domínio</option><option>Finalização</option><option>Velocidade e agilidade</option><option>Resistência</option><option>Inteligência de jogo</option></select></label>
+ </div><button class="btn primary" id="gerar">Gerar meu treino</button><div id="treinoResult" class="result" aria-live="polite">Seu treino aparecerá aqui.</div>
+ <div class="row"><button class="btn secondary" id="saveWorkout">Salvar treino realizado</button><button class="btn secondary" onclick="window.print()">Imprimir treino</button></div><p class="hint">O treino gerado é uma sugestão. Faça em espaço livre, adapte a intensidade e pare se sentir dor, tontura ou mal-estar.</p></div>
+</section>
+
+<section class="page" id="prato">
+ <div class="card"><h2>Meu Prato 🥗</h2><p class="muted">Escreva o que pretende comer. Receba uma análise educativa, sem classificar alimentos como proibidos.</p>
+ <label>O que você vai comer?<textarea id="meal" placeholder="Ex.: cuscuz, dois ovos, banana e água..."></textarea></label>
+ <label>Momento da refeição<select id="when"><option>Refeição normal</option><option>Antes do treino</option><option>Depois do treino</option><option>Lanche</option></select></label>
+ <button class="btn primary" id="avaliar">Analisar refeição</button><div id="mealResult" class="result hidden" aria-live="polite"></div>
+ <p class="hint">A análise automática identifica palavras e grupos alimentares; não substitui nutricionista e pode não reconhecer todos os ingredientes. Não calcula calorias nem define dieta individual.</p></div>
+ <div class="card"><h3>Ideias para variar</h3><div class="grid"><div class="tip"><b>🌽 Cuscuz + ovo + fruta</b><p class="muted">Combina energia, proteína e fruta.</p></div><div class="tip"><b>🍚 Arroz + feijão + frango</b><p class="muted">Uma combinação comum e variada.</p></div><div class="tip"><b>🥛 Iogurte + aveia + banana</b><p class="muted">Uma opção prática de lanche.</p></div><div class="tip"><b>🥪 Pão + queijo + fruta</b><p class="muted">Pode compor um lanche simples.</p></div></div></div>
+</section>
+
+<section class="page" id="rotina">
+ <div class="card"><h2>Minha rotina semanal 📅</h2><p class="muted">Use como lembrete flexível. Alterne dias de atividade e recuperação.</p>
+ <div id="week"></div><label>Observação da semana<textarea id="weekNote" placeholder="Ex.: treinei passe na terça; descansei na quarta..."></textarea></label><button class="btn primary" id="saveWeek">Salvar rotina</button><div id="weekSaved" class="small"></div></div>
+ <div class="card"><h3>Exemplo de organização equilibrada</h3><ul class="list"><li>2–3 dias de fundamentos técnicos, conforme disposição.</li><li>1–2 dias de coordenação ou condicionamento leve/moderado.</li><li>1 ou mais dias de descanso ou atividade leve.</li><li>Inclua aquecimento e volta à calma.</li></ul><p class="hint">Ajuste com seu treinador ou responsável. Não é necessário treinar forte diariamente.</p></div>
+</section>
+
+<section class="page" id="dicas">
+ <div class="card"><h2>Inteligência de jogo 🧠</h2>
+ <div class="tip"><b>1. Antes de receber</b><p class="muted">Olhe ao redor para identificar companheiros, adversários e espaços.</p></div>
+ <div class="tip"><b>2. Domínio orientado</b><p class="muted">Tente receber a bola já preparando a próxima ação.</p></div>
+ <div class="tip"><b>3. Use os dois pés</b><p class="muted">Pratique os dois lados para ter mais opções em campo.</p></div>
+ <div class="tip"><b>4. Decida com calma</b><p class="muted">Driblar, passar ou proteger depende do espaço e da situação.</p></div>
+ <div class="tip"><b>5. Observe antes de acelerar</b><p class="muted">Identifique onde está o espaço livre antes de conduzir a bola.</p></div>
+ </div>
+ <div class="card"><h2>Fundamentos</h2><div class="grid"><div class="tip"><b>Domínio</b><p class="muted">Amortecer e direcionar a bola para facilitar a próxima jogada.</p></div><div class="tip"><b>Passe</b><p class="muted">Ajustar força e direção conforme distância e posição do companheiro.</p></div><div class="tip"><b>Condução</b><p class="muted">Manter a bola próxima e levantar a cabeça para observar o campo.</p></div><div class="tip"><b>Proteção</b><p class="muted">Usar o corpo para manter o adversário longe da bola sem empurrar.</p></div></div></div>
+</section>
+
+<section class="page" id="historico">
+ <div class="card"><h2>Progresso e histórico</h2><p class="muted">Seus registros ficam salvos neste navegador.</p><div id="history"></div><button class="btn danger" id="clearHistory">Apagar histórico deste aparelho</button></div>
+</section>
+<footer>Futebol em Evolução • Os dados ficam salvos apenas neste navegador.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));
+const exercises={
+'Coordenação':['Marcha com elevação alternada dos joelhos','Passos laterais controlados','Equilíbrio em uma perna perto de apoio estável'],
+'Condução':['Toques curtos com parte interna e externa dos pés','Condução em zigue-zague entre marcas','Mudança de direção mantendo a bola próxima'],
+'Drible':['Finta de corpo e saída curta','Zigue-zague entre marcas','Alternar condução com os dois pés'],
+'Passe e domínio':['Passe curto contra uma parede, alternando os pés','Recepção orientada após o retorno da bola','Passe e domínio com o pé menos usado'],
+'Finalização':['Chutes colocados em direção a um alvo seguro','Finalizações alternando os pés','Domínio seguido de chute ao alvo'],
+'Velocidade e agilidade':['Passos rápidos em espaço livre','Deslocamento lateral controlado','Aceleração curta e retorno caminhando'],
+'Resistência':['Caminhada rápida','Corrida leve em ritmo confortável','Marcha com elevação dos joelhos'],
+'Inteligência de jogo':['Observe o espaço antes de receber','Identifique opções de passe','Assista a uma jogada e pense em outra decisão possível']
+};
+const noBall={Casa:['Marcha com elevação alternada dos joelhos','Equilíbrio em uma perna perto de uma parede','Deslocamento lateral em passos curtos','Passos controlados para frente e para trás','Mobilidade de tornozelos e quadris'],Campo:['Caminhada rápida','Deslocamento lateral controlado','Corrida leve em ritmo confortável','Equilíbrio em uma perna','Marcha com joelhos elevados'],Areia:['Caminhada leve na areia','Deslocamento lateral curto','Equilíbrio com apoio estável','Marcha com elevação dos joelhos']};
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+let lastWorkout='';
+$('gerar').onclick=()=>{
+ let place=$('local').value,ball=$('bola').value,time=+$('tempo').value,level=$('nivel').value,focus=$('foco').value;
+ let chosen=focus==='Aleatório'?shuffle(Object.keys(exercises))[0]:focus;
+ let list=ball==='Sem bola'?noBall[place]:exercises[chosen];
+ if(ball==='Sem bola'&&['Condução','Drible','Passe e domínio','Finalização'].includes(chosen))chosen='Coordenação';
+ let warm=Math.max(3,Math.round(time*.15)),cool=Math.max(2,Math.round(time*.1)),main=time-warm-cool;
+ let count=Math.min(4,Math.max(2,Math.floor(main/5))),items=shuffle(list).slice(0,count),series=level==='Iniciante'?2:3,seconds=level==='Iniciante'?30:40;
+ let html=`<span class="pill">${time} minutos</span> <span class="pill">${place} • ${ball}</span><h3 style="margin-top:12px">Foco: ${chosen}</h3><div class="exercise"><b>Aquecimento — ${warm} min</b><br>Marcha leve e mobilidade de tornozelos e quadris.</div>`;
+ items.forEach((x,i)=>html+=`<div class="exercise"><b>${i+1}. ${x}</b><br>${series} séries de ${seconds} segundos.<br><small>Pausa: 30–45 segundos.</small></div>`);
+ html+=`<div class="exercise"><b>Volta à calma — ${cool} min</b><br>Caminhada lenta e mobilidade suave.</div><small>Adapte o ritmo e as pausas. Se sentir dor ou tontura, pare.</small>`;
+ $('treinoResult').innerHTML=html;lastWorkout=`${time} min • ${place} • ${ball} • ${chosen} • ${new Date().toLocaleDateString('pt-BR')}`;
+};
+$('saveWorkout').onclick=()=>{if(!lastWorkout){alert('Gere um treino primeiro.');return}let a=read('feWorkouts',[]);a.unshift(lastWorkout);write('feWorkouts',a.slice(0,100));refresh();alert('Treino registrado!')};
+function analyzeMeal(raw,when){
+ let s=raw.toLowerCase(),has=(...w)=>w.some(x=>s.includes(x)),groups=[],notes=[];
+ let carb=has('arroz','pão','pao','macarrão','macarrao','batata','mandioca','aipim','cuscuz','aveia','milho','tapioca','farinha');
+ let protein=has('ovo','frango','carne','peixe','atum','leite','iogurte','queijo','feijão','feijao','lentilha','grão-de-bico','grao de bico');
+ let produce=has('banana','maçã','maca','laranja','mamão','mamao','melancia','uva','salada','verdura','legume','tomate','cenoura','fruta');
+ let water=has('água','agua');
+ if(carb)groups.push('carboidratos / energia');if(protein)groups.push('proteínas');if(produce)groups.push('frutas, verduras ou legumes');if(water)groups.push('água');
+ if(carb&&protein)notes.push('Você citou fontes de energia e proteína, uma combinação útil para refeições do dia a dia.');
+ else if(carb)notes.push('Há uma fonte de energia. Se possível, combine com uma fonte de proteína, como ovo, feijão, leite ou frango.');
+ else if(protein)notes.push('Há uma fonte de proteína. Uma fonte de energia, como arroz, pão, batata ou cuscuz, pode completar a refeição.');
+ else notes.push('Não identifiquei claramente os grupos principais. Se puder, escreva os acompanhamentos e ingredientes.');
+ if(produce)notes.push('Você incluiu fruta, verdura ou legume, que contribui com fibras, vitaminas e minerais.');else notes.push('Uma fruta, verdura ou legume pode trazer mais variedade à refeição.');
+ if(!water)notes.push('Lembre-se de beber água ao longo do dia.');
+ if(when==='Antes do treino')notes.push('Antes de jogar, escolha algo que você já sabe que cai bem e não cause desconforto. O horário e a fome fazem diferença.');
+ if(when==='Depois do treino')notes.push('Depois de jogar, uma refeição com carboidrato e proteína ajuda a repor energia e apoiar a recuperação.');
+ if(when==='Lanche')notes.push('Para um lanche, combinar dois grupos pode ser uma boa ideia: por exemplo, fruta com iogurte ou pão com ovo.');
+ return `<b>Grupos identificados</b><p>${groups.length?groups.join(' • '):'Não identificados com segurança'}</p><b>Conselhos</b><ul>${notes.map(n=>'<li>'+n+'</li>').join('')}</ul><b>Resumo:</b> não precisa proibir alimentos. Busque variedade e refeições regulares, respeitando sua fome.`;
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('avaliar').onclick=()=>{
+ let meal=$('meal').value.trim(),when=$('when').value;if(!meal){$('mealResult').textContent='Digite os alimentos primeiro.';$('mealResult').classList.remove('hidden');return}
+ $('mealResult').innerHTML=analyzeMeal(meal,when);$('mealResult').classList.remove('hidden');
+ let a=read('feMeals',[]);a.unshift({meal,when,date:new Date().toLocaleString('pt-BR')});write('feMeals',a.slice(0,100));refresh();
+};
+const days=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+$('week').innerHTML=days.map((d,i)=>`<label class="checkline"><input type="checkbox" data-day="${i}"><span><b>${d}</b><br><span class="small">Marcar atividade ou treino feito</span></span></label>`).join('');
+let saved=read('feWeek',{checks:[],note:''});document.querySelectorAll('[data-day]').forEach(c=>c.checked=saved.checks.includes(+c.dataset.day));$('weekNote').value=saved.note||'';
+$('saveWeek').onclick=()=>{let checks=[...document.querySelectorAll('[data-day]:checked')].map(x=>+x.dataset.day);write('feWeek',{checks,note:$('weekNote').value});$('weekSaved').textContent='Rotina salva neste navegador.';refresh()};
+function refresh(){
+ let meals=read('feMeals',[]),workouts=read('feWorkouts',[]),week=read('feWeek',{checks:[]});
+ $('countMeals').textContent=meals.length;$('countWorkouts').textContent=workouts.length;
+ let dates=new Set([...meals.map(x=>x.date.split(',')[0]),...workouts.map(x=>x.split(' • ').pop())]);$('countDays').textContent=dates.size;
+ let h='';if(meals.length)h+='<h3>Refeições</h3>'+meals.slice(0,15).map(x=>`<div class="exercise"><b>${esc(x.meal)}</b><br><small>${esc(x.when)} • ${esc(x.date)}</small></div>`).join('');
+ if(workouts.length)h+='<h3>Treinos</h3>'+workouts.slice(0,15).map(x=>`<div class="exercise">${esc(x)}</div>`).join('');
+ if(week.checks.length)h+=`<p class="muted">Dias marcados na rotina semanal: ${week.checks.length}.</p>`;
+ $('history').innerHTML=h||'<p class="muted">Ainda não há registros. Analise uma refeição ou salve um treino para começar.</p>';
+}
+$('clearHistory').onclick=()=>{if(confirm('Apagar os registros de refeições, treinos e rotina deste navegador?')){['feMeals','feWorkouts','feWeek'].forEach(k=>localStorage.removeItem(k));location.reload()}};
+refresh();
+</script></body></html>
